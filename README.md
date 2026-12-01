@@ -7,3 +7,5 @@ Siden er en tom skal. Tal, kundenavne og PDF hentes fra Plus Bookets backend (Ap
 Samme `index.html` bygger også PDF'en: byggescriptet lægger data ind som `window.RAPPORT_PDF` og printer siden.
 
 Skrifter: Cormorant Garamond og Jost (SIL Open Font License).
+
+Afregningen vises kun, når data har feltet `afregning`. Byggescriptet regner den ud fra klientlisten (sats, Live-dato, opstartsbeløb) efter "Afregning af resultatgebyr".
