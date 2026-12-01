@@ -147,6 +147,7 @@ details.bk > summary span { font-size: 14px; color: var(--ink2); white-space: no
 .afr .k { font-weight: 500; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
 .afr .f { grid-column: 1 / -1; font-size: 14px; color: var(--ink2); }
 .note { font-size: 14.5px; color: var(--ink2); margin: 12px 0 0; }
+.udkast { margin: 0 0 14px; padding: 10px 14px; background: var(--band); border-left: 3px solid var(--fejl); font-size: 14.5px; color: var(--ink); }
 .tabelwrap { overflow-x: auto; margin-top: 14px; }
 table.afl { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
 table.afl th, table.afl td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--linje); font-variant-numeric: lining-nums tabular-nums; }
@@ -390,7 +391,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var linjer = A.linjer || [];
     var medNr = linjer.some(function (l) { return l.booking; });
     var tid = function (s) { return day(s) + (String(s).length > 10 ? ' kl. ' + String(s).slice(11, 16).replace(':', '.') : ''); };
-    return '<section class="blok lang"><h2>Afregning</h2><div class="afr">' +
+    return '<section class="blok lang"><h2>Afregning</h2>' + (A.udkast ? '<p class="udkast"><b>Udkast.</b> Afregningen er ikke endelig endnu, og tallene kan ændre sig.</p>' : '') + '<div class="afr">' +
       '<div><b>Fakturerbare besøg ekskl. moms</b><span class="k">' + kr(A.grundlag_ex) + '</span><span class="f">' + linjer.length + ' besøg tæller med.</span></div>' +
       '<div><b>Performance fee (' + nf(A.sats * 100) + ' %)</b><span class="k">' + kr(A.fee) + '</span></div>' +
       '<div><b>Garanti</b><span class="k">' + esc(gTxt) + '</span>' + (gCap ? '<span class="f">' + esc(gCap) + '</span>' : '') + '</div></div>' +
