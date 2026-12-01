@@ -152,6 +152,8 @@ table.afl { border-collapse: collapse; width: 100%; min-width: 560px; font-size:
 table.afl th, table.afl td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--linje); font-variant-numeric: lining-nums tabular-nums; }
 table.afl th { font-weight: 500; color: var(--ink2); }
 table.afl .r { text-align: right; }
+table.afl td:first-child, table.afl td.r { white-space: nowrap; }
+.afd { margin-top: 8px; }
 
 .slut { margin: 72px 0 0; padding: 28px 0 48px; border-top: 1px solid var(--linje); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
 .pdf { display: inline-flex; align-items: center; gap: 10px; font: 500 16px/1 var(--sans); color: var(--skov); border: 1px solid var(--skov); border-radius: 999px; padding: 13px 22px; background: transparent; cursor: pointer; }
@@ -199,6 +201,11 @@ table.bkt .r { text-align: right; }
 table.bkt tr { break-inside: avoid; }
 table.bkt tr.aflyst td { color: #7c7666; }
 table.bkt thead { display: table-header-group; }
+html.udskrift table.afl { min-width: 0; font-size: 10.5px; line-height: 1.3; border-top: 1px solid var(--ink); }
+html.udskrift table.afl th, html.udskrift table.afl td { padding: 4px 6px 4px 0; }
+html.udskrift table.afl tr { break-inside: avoid; }
+html.udskrift table.afl thead { display: table-header-group; }
+html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -218,8 +225,8 @@ table.bkt thead { display: table-header-group; }
   var WD = ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'];
   function nf(v, dec) { return new Intl.NumberFormat('da-DK', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }).format(v); }
   function ok(v) { return v != null && isFinite(v); }
-  function kr(v) { return ok(v) ? nf(Math.round(v)) + ' kr.' : 'ikke målt'; }
-  function kr2(v) { return ok(v) ? nf(v, 2) + ' kr.' : 'ikke målt'; }
+  function kr(v) { return ok(v) ? nf(Math.round(v)) + '\u00a0kr.' : 'ikke målt'; }
+  function kr2(v) { return ok(v) ? nf(v, 2) + '\u00a0kr.' : 'ikke målt'; }
   function x1(v) { return ok(v) ? nf(v, 1) + 'x' : 'ikke målt'; }
   function d12(s) { return new Date(String(s).slice(0, 10) + 'T12:00:00Z'); }
   function day(s) { var x = d12(s); return x.getUTCDate() + '. ' + MON[x.getUTCMonth()]; }
@@ -376,17 +383,21 @@ table.bkt thead { display: table-header-group; }
   function afregningHtml(A) {
     if (!A) return '';
     var g = A.garanti || {};
-    var gTxt = g.status === 'naaet' ? 'Nået ' + day(g.naaet_dato) : g.status === 'ikke-naaet' ? kr(g.mangler) + ' mangler' : 'Ingen garanti';
-    var gCap = g.status === 'ikke-naaet' ? 'Fakturerbare besøg ekskl. moms minus annoncekroner skal nå ' + kr(g.opstart) + ' senest ' + day(g.frist) + '.' : g.status === 'naaet' ? 'Performance fee løber fra ' + day(g.naaet_dato) + '.' : '';
+    var gTxt = g.status === 'naaet' ? 'Nået ' + day(g.naaet_dato) : g.status === 'ikke-naaet' ? kr(g.mangler) + ' mangler' : g.status === 'overskredet' ? 'Overskredet, dag ' + g.dag : 'Ingen garanti';
+    var gCap = g.status === 'ikke-naaet' ? 'Besøg ekskl. moms minus annoncekroner står på ' + kr(g.vaerdi) + ' og skal nå ' + kr(g.opstart) + slut(' senest ' + day(g.frist)) + ' Indtil da er performance fee 0 kr.' :
+      g.status === 'overskredet' ? 'Besøg ekskl. moms minus annoncekroner står på ' + kr(g.vaerdi) + ' og mangler ' + kr(g.mangler) + ' for at nå ' + kr(g.opstart) + '. Vi arbejder gratis videre, til den er nået.' :
+      g.status === 'naaet' ? slut('Performance fee løber fra ' + day(g.naaet_dato)) : '';
     var linjer = A.linjer || [];
+    var medNr = linjer.some(function (l) { return l.booking; });
+    var tid = function (s) { return day(s) + (String(s).length > 10 ? ' kl. ' + String(s).slice(11, 16).replace(':', '.') : ''); };
     return '<section class="blok lang"><h2>Afregning</h2><div class="afr">' +
       '<div><b>Fakturerbare besøg ekskl. moms</b><span class="k">' + kr(A.grundlag_ex) + '</span><span class="f">' + linjer.length + ' besøg tæller med.</span></div>' +
       '<div><b>Performance fee (' + nf(A.sats * 100) + ' %)</b><span class="k">' + kr(A.fee) + '</span></div>' +
       '<div><b>Garanti</b><span class="k">' + esc(gTxt) + '</span>' + (gCap ? '<span class="f">' + esc(gCap) + '</span>' : '') + '</div></div>' +
       '<p class="note">' + (A.laast ? 'Opgørelsen er låst.' : 'Foreløbig opgørelse. Den låses ' + day(A.laases) + ', og indtil da kan udeblivelser stadig markeres.') + '</p>' +
-      (linjer.length ? '<div class="tabelwrap"><table class="afl"><thead><tr><th>Besøg</th><th>Booking</th><th>Behandling</th><th>Kategori</th><th class="r">Beløb ekskl. moms</th><th class="r">Fee</th></tr></thead><tbody>' +
-        linjer.map(function (l) { return '<tr><td>' + day(l.dato) + '</td><td>' + esc(l.booking) + '</td><td>' + esc(l.behandling) + '</td><td>' + esc(l.kategori) + '</td><td class="r">' + kr2(l.beloeb_ex) + '</td><td class="r">' + kr2(l.fee) + '</td></tr>'; }).join('') +
-        '</tbody></table></div>' : '') + '</section>';
+      (linjer.length ? '<details class="alle afd"' + (PDF ? ' open' : '') + '><summary>' + nf(linjer.length) + ' besøg i opgørelsen ' + PIL + '</summary><div class="tabelwrap"><table class="afl"><thead><tr><th>Besøg</th>' + (medNr ? '<th>Booking</th>' : '') + '<th>Behandling</th><th>Kategori</th><th class="r">Beløb ekskl. moms</th><th class="r">Fee</th></tr></thead><tbody>' +
+        linjer.map(function (l) { return '<tr><td>' + tid(l.dato) + '</td>' + (medNr ? '<td>' + esc(l.booking) + '</td>' : '') + '<td>' + esc(l.behandling) + '</td><td>' + esc(l.kategori) + '</td><td class="r">' + kr2(l.beloeb_ex) + '</td><td class="r">' + kr2(l.fee) + '</td></tr>'; }).join('') +
+        '</tbody></table></div></details>' : '') + '</section>';
   }
 
   function ugegraf(el, uger) {
