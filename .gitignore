@@ -1,0 +1,4 @@
+.pdf-*.html
+*.pdf
+data*.json
+.DS_Store
