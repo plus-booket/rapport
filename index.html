@@ -103,7 +103,7 @@ textarea:focus { outline: 2px solid var(--skov); outline-offset: 1px; background
 .punkter li::marker { color: var(--skov); }
 .signatur { font-size: 13px; color: var(--ink2); margin: 10px 0 0; }
 
-/* Nøgletal for hele klinikken: én række pr. måned, seneste måned fremhævet */
+/* Nøgletal for annonceringen: én række pr. måned, seneste måned fremhævet */
 .kpi { padding: 6px 22px; }
 table.kpit { border-collapse: collapse; width: 100%; font-size: 14.5px; }
 table.kpit th, table.kpit td { text-align: right; padding: 12px 0 12px 16px; border-bottom: 1px solid var(--linje); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -111,7 +111,6 @@ table.kpit th:first-child, table.kpit td:first-child { text-align: left; padding
 table.kpit th { font-size: 12px; font-weight: 500; color: var(--ink2); }
 table.kpit tr:last-child td { border-bottom: 0; }
 table.kpit tr.nu td { color: var(--skov); font-weight: 500; }
-table.kpit td.kommer, table.kpit tr.nu td.kommer { color: var(--ink2); font-weight: 400; }
 table.kpit .kort { display: none; }
 .kpi-def { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--ink2); line-height: 1.45; display: grid; gap: 3px; }
 .kpi-def b { font-weight: 500; color: var(--ink); }
@@ -434,9 +433,10 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     if (sp.length) survey(document.getElementById('fb'), { sp: sp, svar: o.svar, preview: o.preview, vis: o.vis, kontakt: KL.kontakt, ans: ans });
   }
 
-  /* Nøgletal for hele klinikken (Asbjørn 2/12): én række pr. måned fra datafilen (data.kpi, hentet i Rediva).
-     Rå tal i datafilen, alt regnes her: omsætning ekskl. moms, genbooking = andel af besøgene med en ny tid booket inden for
-     24 timer, ordreværdi = omsætning pr. besøg. Belægningsgrad står som "Kommer", til Rediva kan måle den. */
+  /* Nøgletal for annonceringen (Asbjørn og Sebastian 2/12): én række pr. måned fra datafilen (data.kpi.maaneder).
+     Rækkerne er rå tal fra hver måneds rapport (byggescriptet lægger månedens række til): omsaetning = realiseret omsætning
+     fra annoncerne inkl. moms (samme som boksen), besoeg, genbooket og genbooking_grundlag (ny tid booket inden for 24 timer),
+     annoncekroner (Meta, ekskl. moms) og nye_kunder. Siden regner ekskl. moms, procent, ordreværdi og pris pr. ny kunde. */
   function kpiHtml(K, P, bs) {
     if (!K || !K.maaneder || !K.maaneder.length) return '';
     var aar = String(P.til).slice(0, 4), n = K.maaneder.length;
@@ -446,15 +446,15 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
       var oms = ok(m.omsaetning) ? m.omsaetning / 1.25 : null;
       var gb = m.genbooking_grundlag > 0 ? 100 * m.genbooket / m.genbooking_grundlag : null;
       var ov = ok(oms) && m.besoeg > 0 ? oms / m.besoeg : null;
+      var pnk = ok(m.annoncekroner) && m.nye_kunder > 0 ? m.annoncekroner / m.nye_kunder : null;
       return '<tr' + (i === n - 1 ? ' class="nu"' : '') + '><td><span class="lang">' + cap(MONL[x.getUTCMonth()]) + aTxt + '</span><span class="kort">' + cap(MON[x.getUTCMonth()]) + aTxt + '</span></td>' +
-        '<td>' + kr(oms) + '</td><td>' + (ok(gb) ? nf(gb, 1) + '\u00a0%' : 'ikke målt') + '</td><td>' + kr(ov) + '</td>' +
-        (ok(m.belaegning) ? '<td>' + nf(m.belaegning, 1) + '\u00a0%</td>' : '<td class="kommer">Kommer</td>') + '</tr>';
+        '<td>' + kr(oms) + '</td><td>' + (ok(gb) ? nf(gb, 1) + '\u00a0%' : 'ikke målt') + '</td><td>' + kr(ov) + '</td><td>' + kr(pnk) + '</td></tr>';
     }).join('');
-    return '<section class="blok" id="noegletal"><h2>Nøgletal for hele klinikken</h2><div class="ark kpi"><table class="kpit"><thead><tr><th>Måned</th><th>Omsætning</th><th>Genbooking</th><th>Ordreværdi</th><th>Belægning</th></tr></thead><tbody>' + r + '</tbody></table></div>' +
-      '<ul class="kpi-def"><li><b>Omsætning:</b> værdien af alle besøg i måneden, ekskl. moms og regnet ud fra listepriserne i ' + esc(bs || 'bookingsystemet') + '.</li>' +
-      '<li><b>Genbooking:</b> andel af besøgene, hvor kunden bookede en ny tid inden for 24 timer.</li>' +
-      '<li><b>Ordreværdi:</b> omsætning pr. besøg.</li>' +
-      '<li><b>Belægning:</b> hvor stor en del af arbejdstiden, der er booket. Den kommer senere.</li></ul></section>';
+    return '<section class="blok" id="noegletal"><h2>Nøgletal for annonceringen</h2><div class="ark kpi"><table class="kpit"><thead><tr><th>Måned</th><th>Omsætning</th><th>Genbooking</th><th>Ordreværdi</th><th><span class="lang">Pris pr. ny kunde</span><span class="kort">Pr. ny kunde</span></th></tr></thead><tbody>' + r + '</tbody></table></div>' +
+      '<ul class="kpi-def"><li><b>Omsætning:</b> værdien af de besøg fra annoncerne, der har fundet sted i måneden, ekskl. moms og regnet ud fra listepriserne i ' + esc(bs || 'bookingsystemet') + '.</li>' +
+      '<li><b>Genbooking:</b> andel af besøgene fra annoncerne, hvor kunden bookede en ny tid inden for 24 timer.</li>' +
+      '<li><b>Ordreværdi:</b> omsætning pr. besøg fra annoncerne.</li>' +
+      '<li><b>Pris pr. ny kunde:</b> annoncekroner ekskl. moms delt med nye kunder fra annoncerne.</li></ul></section>';
   }
 
   function maalHtml(D, v, P) {
