@@ -19,7 +19,7 @@
 /* Plus Bookets brandfarver (brainet: shared/plusbooket-brand.md). Én spalte, læses som et brev. */
 :root {
   --bg: #FCFAF8; --band: #F4EEE4; --ink: #183312; --ink2: #44503d; --salvie: #6A6F54; --salvie-logo: #84896C;
-  --skov: #2e4b39; --skov-h: #243c2d; --linje: #E3DCCF; --kant: #cfc6b5; --lys: #C9CDB9; --fejl: #8a2f1d;
+  --skov: #2e4b39; --skov-h: #243c2d; --skov-lys: #e8eee6; --linje: #E3DCCF; --kant: #cfc6b5; --lys: #C9CDB9; --fejl: #8a2f1d;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif; --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 * { box-sizing: border-box; }
@@ -43,11 +43,18 @@ a { color: var(--skov); text-underline-offset: 3px; }
 
 h1 { font: 500 clamp(40px, 9vw, 64px)/1.02 var(--serif); letter-spacing: -0.02em; margin: 56px 0 0; text-wrap: balance; }
 h1 em { font-style: italic; color: var(--skov); }
-/* Toppen: fire linjer, tallene fede og teksten rundt om almindelig. */
-.top4 { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--ink); }
-.top4 li { font: 500 clamp(22px, 4.8vw, 28px)/1.3 var(--serif); padding: 15px 0 16px; border-bottom: 1px solid var(--linje); text-wrap: pretty; }
-.top4 b { font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
-.smaat { font-size: 13.5px; color: var(--salvie); margin: 10px 0 0; }
+/* Toppen: én stor boks med pengene, fire mindre under. Store tal i Plus Bookets grønne. */
+.bokse { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 36px 0 0; }
+.boks { background: #fff; border: 1px solid var(--linje); border-radius: 14px; padding: 18px 20px 20px; min-width: 0; }
+.boks.stor { grid-column: 1 / -1; background: var(--skov-lys); border-color: transparent; padding: 24px 24px 26px; }
+.boks .lbl { display: block; font-size: 15px; font-weight: 500; color: var(--ink2); line-height: 1.35; }
+.boks .tal { display: block; font: 600 clamp(40px, 9vw, 52px)/1.05 var(--serif); color: var(--skov); font-variant-numeric: lining-nums tabular-nums; margin: 6px 0 2px; letter-spacing: -0.01em; }
+.boks.stor .tal { font-size: clamp(56px, 14vw, 84px); }
+.boks .sub { display: block; font-size: 15px; color: var(--ink2); line-height: 1.4; }
+.boks .gange { display: block; font: 500 clamp(21px, 4.6vw, 26px)/1.3 var(--serif); color: var(--ink); margin: 14px 0 0; }
+.boks .gange b { color: var(--skov); font-weight: 700; font-size: 1.3em; font-variant-numeric: lining-nums tabular-nums; }
+.boks .tal + .lbl { margin-top: 2px; }
+.smaat { font-size: 13.5px; color: var(--salvie); margin: 12px 0 0; }
 .navn { font-size: 14.5px; font-weight: 500; letter-spacing: 0.01em; }
 .v { font: 500 clamp(40px, 9vw, 54px)/1.05 var(--serif); font-variant-numeric: lining-nums tabular-nums; margin: 6px 0; letter-spacing: -0.01em; }
 .cap { font-size: 14.5px; line-height: 1.45; color: var(--ink2); }
@@ -186,6 +193,8 @@ table.afl td:first-child, table.afl td.r { white-space: nowrap; }
   .knap { width: 100%; }
   .bkl li { grid-template-columns: 70px 1fr auto; }
   .ordm { display: none; }
+  .bokse { grid-template-columns: 1fr; }
+  .boks.stor { padding: 20px 20px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
@@ -291,15 +300,15 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     function ex(v) { return v / 1.25; }
     var bookEx = ex(booket), realEx = ex(realiseret);
     var kKunder = uniq(kommende.map(function (b) { return b.k; }));
-    function fed(x) { return '<b>' + x + '</b>'; }
     function gange(v) { return nf(v / spend, 1); }
-    /* Toppen: fire linjer. Tallene regnes her fra datafilen og skrives aldrig ind. Gange-tallene rundes til én decimal. */
-    var top = [
-      fed(nf(akt.length)) + ' ' + pl(akt.length, 'booking', 'bookinger') + ' og ' + fed(nf(nyK)) + ' ' + pl(nyK, 'ny kunde', 'nye kunder') + ' fra annoncerne',
-      'Booket for ' + fed(nf(Math.round(bookEx))) + '\u00a0kr. ekskl. moms, og ' + fed(nf(Math.round(realEx))) + '\u00a0kr. ekskl. moms er allerede kommet ind',
-      spend ? 'I har fået pengene ' + fed(gange(bookEx)) + ' gange igen på bookingerne og ' + fed(gange(realEx)) + ' gange igen på besøgene indtil nu' : '',
-      fed(nf(kKunder)) + ' ' + pl(kKunder, 'kunde har en tid, som endnu ikke er afholdt', 'kunder har en tid, de endnu ikke har været til')
-    ].filter(Boolean);
+    /* Den store boks læses som sætningen "Booket for X kr. ekskl. moms". De små har tallet først og den korte tekst under. */
+    function boks(lbl, tal, sub, kl) { return '<div class="boks' + (kl ? ' ' + kl : '') + '">' + (kl === 'stor' ? '<span class="lbl">' + esc(lbl) + '</span><span class="tal">' + tal + '</span>' : '<span class="tal">' + tal + '</span><span class="lbl">' + esc(lbl) + '</span>') + (sub || '') + '</div>'; }
+    /* Toppen: tallene regnes her fra datafilen og skrives aldrig ind. Gange-tallene rundes til én decimal. */
+    var bokse = boks('Booket for', kr(bookEx), '<span class="sub">ekskl. moms</span>' + (spend ? '<span class="gange">I har fået pengene <b>' + gange(bookEx) + '</b> gange igen</span>' : ''), 'stor') +
+      boks('Allerede kommet ind', kr(realEx), '<span class="sub">ekskl. moms' + (spend ? ', ' + gange(realEx) + ' gange igen' : '') + '</span>') +
+      boks('Bookinger', nf(akt.length)) +
+      boks('Nye kunder', nf(nyK)) +
+      boks('Kunder med en tid, de endnu ikke har været til', nf(kKunder));
     var genK = 0, ekstra = 0, prK = {};
     akt.forEach(function (b) { prK[b.k] = (prK[b.k] || 0) + 1; });
     Object.keys(prK).forEach(function (k) { if (prK[k] > 1) { genK++; ekstra += prK[k] - 1; } });
@@ -328,7 +337,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     h += '<div class="wrap"><header class="top"><span class="logo" aria-label="Plus Booket"><span class="mono">P<b>B</b><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z" fill="#84896C"/></svg></span><span class="ordm">PLUS BOOKET</span></span>' +
       '<span class="datapr">Data pr. ' + esc(day(D.data_pr)) + '</span></header>' +
       '<h1>' + esc(P.titel) + ' hos <em>' + esc(KL.navn) + '</em></h1>' +
-      '<ul class="top4">' + top.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      '<div class="bokse">' + bokse + '</div>' +
       (spend ? '<p class="smaat">Vi har brugt ' + nf(Math.round(spend)) + '\u00a0kr. ekskl. moms på annoncer.</p>' : '') + '</div>';
 
     if (!o.pdf) h += '<div class="band" id="vurdering"><div class="wrap" id="fb"></div></div>';
