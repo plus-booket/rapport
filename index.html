@@ -173,11 +173,7 @@ table.afl td:first-child, table.afl td.r { white-space: nowrap; }
 .afd { margin-top: 8px; }
 
 .slut { margin: 72px 0 0; padding: 28px 0 48px; border-top: 1px solid var(--linje); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
-.pdf { display: inline-flex; align-items: center; gap: 10px; font: 500 16px/1 var(--sans); color: var(--skov); border: 1px solid var(--skov); border-radius: 999px; padding: 13px 22px; background: transparent; cursor: pointer; }
-.pdf:hover:not(:disabled) { background: var(--skov); color: #fff; }
-.pdf:disabled { opacity: .6; cursor: progress; }
 .kilde { font-size: 13.5px; color: var(--salvie); margin: 0; max-width: 34em; }
-.pdffejl { color: var(--fejl); font-size: 14px; width: 100%; margin: 0; }
 .paamind { margin: 20px 0 0; font-size: 15.5px; }
 
 .besked { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 40px 20px; }
@@ -201,7 +197,7 @@ table.afl td:first-child, table.afl td.r { white-space: nowrap; }
 
 /* PDF: samme side, uden spørgsmål og knapper, alt foldet ud */
 html.udskrift body { font-size: 15px; background: #fff; }
-html.udskrift .band, html.udskrift .paamind, html.udskrift .pdf, html.udskrift details > summary svg, html.udskrift details.bk > summary span, html.udskrift .forh, html.udskrift details.detaljer > summary { display: none !important; }
+html.udskrift .band, html.udskrift .paamind, html.udskrift details > summary svg, html.udskrift details.bk > summary span, html.udskrift .forh, html.udskrift details.detaljer > summary { display: none !important; }
 html.udskrift details.detaljer { border: 0; margin-top: 0; padding-bottom: 0; }
 html.udskrift h1 { margin-top: 28px; font-size: 48px; }
 html.udskrift section.blok { margin-top: 36px; }
@@ -277,7 +273,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
   else if (!RID || !K) besked('Linket mangler en del', 'Skriv til os, så sender vi et nyt link til rapporten.');
   else api({ api: 'rapport', r: RID, k: K }).then(function (j) {
     if (!j.ok) { var f = FEJL[j.error] || ['Linket virker ikke', 'Skriv til os, så sender vi et nyt link til rapporten.']; besked(f[0], f[1]); return; }
-    vis(j.data, { preview: j.preview, svar: j.svar, sp: j.spoergsmaal, pdfFindes: j.pdf });
+    vis(j.data, { preview: j.preview, svar: j.svar, sp: j.spoergsmaal });
   }).catch(function () { besked('Rapporten kunne ikke hentes', 'Tjek din forbindelse, og genindlæs siden.'); });
 
   function vis(D, o) {
@@ -373,9 +369,8 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       '</details>';
     h += afregningHtml(D.afregning, o);
     if (!o.pdf) h += '<p class="paamind" id="paamind" hidden>Har du et halvt minut? <a href="#vurdering">Giv os din vurdering af ' + esc(mdr) + '</a>.</p>';
-    h += '<footer class="slut">' + (o.pdf ? '' : '<button class="pdf" type="button" id="pdfknap"' + (o.pdfFindes === false ? ' hidden' : '') + '><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0l-3.5-3.5M8 10l3.5-3.5M3 13h10" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Hent som PDF</button>') +
-      '<p class="kilde">Annoncekronerne kommer fra Meta, bookingerne fra ' + (bs ? esc(bs) + ' via Rediva' : 'Rediva') + '. Data pr. ' + esc(day(D.data_pr)) + ' ' + P.til.slice(0, 4) + '.</p>' +
-      '<p class="pdffejl" id="pdffejl" role="alert" hidden>PDF\'en kunne ikke hentes. Prøv igen om lidt.</p></footer></div>';
+    h += '<footer class="slut">' +
+      '<p class="kilde">Annoncekronerne kommer fra Meta, bookingerne fra ' + (bs ? esc(bs) + ' via Rediva' : 'Rediva') + '. Data pr. ' + esc(day(D.data_pr)) + ' ' + P.til.slice(0, 4) + '.</p></footer></div>';
     app.innerHTML = h;
 
     function tegn() { ugegraf(document.getElementById('graf'), uger); }
@@ -388,8 +383,6 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     if (afr && location.hash === '#afregning') afr.scrollIntoView();
 
     survey(document.getElementById('fb'), { sp: o.sp || ['nps', 'resultater', 'samarbejde', 'rapport'], svar: o.svar, preview: o.preview, kontakt: KL.kontakt, ans: ans, mdr: mdr, naeste: naeste });
-    var pk = document.getElementById('pdfknap');
-    if (pk) pk.onclick = function () { hentPdf(pk); };
   }
 
   function maalHtml(D, v, P) {
@@ -506,19 +499,6 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       var p = document.getElementById('paamind'); if (p) p.hidden = true;
     }
     if (o.svar) tak(o.svar, false); else { formular(null); var p = document.getElementById('paamind'); if (p) p.hidden = false; }
-  }
-
-  function hentPdf(knap) {
-    var fejl = document.getElementById('pdffejl'), tekst = knap.lastChild.textContent;
-    knap.disabled = true; knap.lastChild.textContent = 'Henter…'; fejl.hidden = true;
-    api({ api: 'pdf', r: RID, k: K }).then(function (j) {
-      if (!j.ok) throw new Error(j.error);
-      var bin = atob(j.data), u8 = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-      var url = URL.createObjectURL(new Blob([u8], { type: 'application/pdf' })), a = document.createElement('a');
-      a.href = url; a.download = j.navn || 'rapport.pdf'; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-    }).catch(function () { fejl.hidden = false; }).then(function () { knap.disabled = false; knap.lastChild.textContent = tekst; });
   }
 })();
 </script>
