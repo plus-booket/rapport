@@ -9,216 +9,217 @@
 <title>Månedsrapport fra Plus Booket</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z' fill='%232e4b39'/%3E%3C/svg%3E">
 <style>
-@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-italic-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("fonts/cormorant-garamond-italic-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/jost-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Jost"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("fonts/jost-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "RvManrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("fonts/manrope.woff2") format("woff2"); }
 
-/* Plus Bookets brandfarver (brainet: shared/plusbooket-brand.md). Én spalte, læses som et brev. */
+/* Samme udtryk som ugerapporten (trackerens skabelon/rapport.html.txt): Manrope, hvide ark på creme, salviegrønne tal. */
 :root {
-  --bg: #FCFAF8; --band: #F4EEE4; --ink: #183312; --ink2: #44503d; --salvie: #6A6F54; --salvie-logo: #84896C;
-  --skov: #2e4b39; --skov-h: #243c2d; --skov-lys: #e8eee6; --linje: #E3DCCF; --kant: #cfc6b5; --lys: #C9CDB9; --fejl: #8a2f1d;
-  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif; --sans: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #fefdfb; --flade: #ffffff; --band: #f7f4f0; --ink: #2e2926; --ink2: #5f5851; --salvie: #5f5851;
+  --skov: #5d7967; --skov-h: #4e6857; --lys: #e6e0d7; --linje: #efeae3; --kant: #d9d2c8; --fejl: #a4553f;
+  --skygge: 0 6px 20px #2e29260f; --radius: 1rem;
+  --sans: "RvManrope", Manrope, system-ui, -apple-system, "Segoe UI", sans-serif; --serif: var(--sans);
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); padding-bottom: env(safe-area-inset-bottom, 0px); }
-::selection { background: #d7dccb; color: var(--ink); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14.5px/1.5 var(--sans); -webkit-font-smoothing: antialiased; padding-bottom: env(safe-area-inset-bottom, 0px); }
+::selection { background: #dfe6dc; color: var(--ink); }
 a { color: var(--skov); text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--skov); outline-offset: 3px; border-radius: 4px; }
+b, strong { font-weight: 500; }
+:focus-visible { outline: 2px solid var(--skov); outline-offset: 2px; border-radius: 4px; }
 [hidden] { display: none !important; }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 
-.forh { background: var(--skov); color: #fff; font-size: 15px; }
-.forh .wrap { padding-top: 11px; padding-bottom: 11px; }
-.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 22px 0 0; }
-.logo { display: flex; align-items: center; gap: 10px; color: var(--ink); }
-.mono { font: 600 30px/1 var(--serif); letter-spacing: -0.02em; position: relative; }
-.mono b { color: var(--salvie-logo); font-weight: 600; }
-.mono svg { position: absolute; top: -3px; right: -9px; }
-.ordm { font: 500 12.5px/1 var(--serif); letter-spacing: 0.28em; }
-.datapr { font-size: 14px; color: var(--salvie); text-align: right; }
+.forh { background: var(--skov); color: #fff; font-size: 13px; }
+.forh .wrap { padding-top: 9px; padding-bottom: 9px; }
 
-h1 { font: 500 clamp(40px, 9vw, 64px)/1.02 var(--serif); letter-spacing: -0.02em; margin: 56px 0 0; text-wrap: balance; }
-h1 em { font-style: italic; color: var(--skov); }
-/* Toppen: én stor boks med pengene, fire mindre under. Store tal i Plus Bookets grønne. */
-.bokse { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 36px 0 0; }
-.boks { background: #fff; border: 1px solid var(--linje); border-radius: 14px; padding: 18px 20px 20px; min-width: 0; }
-.boks.stor { grid-column: 1 / -1; background: var(--skov-lys); border-color: transparent; padding: 24px 24px 26px; }
-.boks .lbl { display: block; font-size: 15px; font-weight: 500; color: var(--ink2); line-height: 1.35; }
-.boks .tal { display: block; font: 600 clamp(40px, 9vw, 52px)/1.05 var(--serif); color: var(--skov); font-variant-numeric: lining-nums tabular-nums; margin: 6px 0 2px; letter-spacing: -0.01em; }
-.boks.stor .tal { font-size: clamp(56px, 14vw, 84px); }
-.boks .sub { display: block; font-size: 15px; color: var(--ink2); line-height: 1.4; }
-.boks .gange { display: block; font: 500 clamp(21px, 4.6vw, 26px)/1.3 var(--serif); color: var(--ink); margin: 14px 0 0; }
-.boks .gange b { color: var(--skov); font-weight: 700; font-size: 1.3em; font-variant-numeric: lining-nums tabular-nums; }
-.boks .tal + .lbl { margin-top: 2px; }
-.smaat { font-size: 13.5px; color: var(--salvie); margin: 12px 0 0; }
-.smaat2 { margin-top: 4px; max-width: 40em; }
-.navn { font-size: 14.5px; font-weight: 500; letter-spacing: 0.01em; }
-.v { font: 500 clamp(40px, 9vw, 54px)/1.05 var(--serif); font-variant-numeric: lining-nums tabular-nums; margin: 6px 0; letter-spacing: -0.01em; }
-.cap { font-size: 14.5px; line-height: 1.45; color: var(--ink2); }
+/* Toppen som ugerapporten: brandlinje, titel, klinik og periode, og Data pr. */
+.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; padding: 28px 0 0; }
+.brand { font-size: 12px; color: var(--ink2); letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 6px; }
+h1 { font-size: 22px; font-weight: 500; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.periode { margin: 4px 0 0; color: var(--ink2); font-size: 13px; }
+.datapr { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; background: var(--band); border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
+.datapr::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--skov); flex: none; }
 
-details.alle { border-bottom: 1px solid var(--linje); }
-details > summary { list-style: none; cursor: pointer; }
-details > summary::-webkit-details-marker { display: none; }
-details.alle > summary { padding: 16px 0; font-weight: 500; font-size: 16px; display: flex; justify-content: space-between; align-items: center; }
-details > summary svg { transition: transform .2s cubic-bezier(.2,.8,.2,1); flex: none; }
-details[open] > summary svg { transform: rotate(180deg); }
+h2 { font-size: 15px; font-weight: 500; margin: 0 0 12px; text-wrap: balance; }
+section.blok { margin: 28px 0 0; scroll-margin-top: 16px; }
+.ark { background: var(--flade); border: 1px solid var(--linje); border-radius: var(--radius); box-shadow: var(--skygge); overflow: hidden; }
 
-.band { background: var(--band); margin: 56px 0 0; padding: 44px 0 48px; scroll-margin-top: 12px; }
-.fb-h { font: 500 clamp(30px, 6vw, 40px)/1.1 var(--serif); margin: 0; letter-spacing: -0.01em; }
-.fb-sub { margin: 8px 0 0; color: var(--ink2); }
-.fb-q { border: 0; margin: 22px 0 0; padding: 0; min-width: 0; }
-.fb-q legend, .fb-lbl { font-weight: 500; font-size: 17px; line-height: 1.4; padding: 0; margin-bottom: 12px; display: block; }
-.fb-valgfri { font-weight: 400; color: var(--salvie); font-size: 14px; white-space: nowrap; }
+/* Hvad annoncerne gav: én stor celle med pengene, fire mindre under */
+.bokse { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .bokse { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .bokse { grid-template-columns: 1fr; } }
+.boks { padding: 20px 22px; box-shadow: inset -1px -1px 0 var(--linje); min-width: 0; }
+.boks.stor { grid-column: 1 / -1; }
+.boks .lbl { display: block; font-size: 13px; }
+.boks .tal { display: block; font-size: 34px; font-weight: 400; color: var(--skov); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; margin: 8px 0 6px; line-height: 1.1; }
+.boks.stor .tal { font-size: clamp(40px, 8vw, 52px); }
+.boks .sub { display: block; font-size: 12px; color: var(--ink2); line-height: 1.45; }
+.boks .gange { display: block; font-size: 15.5px; margin: 10px 0 0; }
+.boks .gange b { color: var(--skov); font-variant-numeric: tabular-nums; }
+.smaat { font-size: 12px; color: var(--ink2); margin: 10px 0 0; }
+.smaat2 { margin-top: 2px; }
+
+/* Spørgsmålene: et hvidt ark som resten */
+.band { margin: 28px 0 0; padding: 0 16px; scroll-margin-top: 12px; }
+.band > .wrap { max-width: 1148px; padding: 22px; background: var(--flade); border: 1px solid var(--linje); border-radius: var(--radius); box-shadow: var(--skygge); }
+.fb { max-width: 680px; }
+.fb-h { font-size: 15px; font-weight: 500; margin: 0; }
+.fb-sub { margin: 4px 0 0; color: var(--ink2); font-size: 13px; }
+.fb-q { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; }
+.fb-q legend, .fb-lbl { font-weight: 500; font-size: 14.5px; line-height: 1.4; padding: 0; margin-bottom: 10px; display: block; }
+.fb-valgfri { font-weight: 400; color: var(--ink2); font-size: 12px; white-space: nowrap; }
 .fb-skala { display: grid; gap: 6px; }
 .fb-skala-11 { grid-template-columns: repeat(11, 1fr); }
 .fb-skala-5 { grid-template-columns: repeat(5, 1fr); max-width: 420px; }
 .fb-opt { position: relative; }
 .fb-opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.fb-opt span { display: grid; place-items: center; height: 48px; border: 1px solid var(--kant); border-radius: 10px; background: var(--bg); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; transition: background .15s, border-color .15s, color .15s; }
-.fb-opt:hover span { border-color: var(--skov); }
+.fb-opt span { display: grid; place-items: center; height: 44px; border-radius: 10px; background: var(--band); font-weight: 500; font-variant-numeric: tabular-nums; transition: background .15s, color .15s; }
+.fb-opt:hover span { background: var(--linje); }
 .fb-opt input:focus-visible + span { outline: 2px solid var(--skov); outline-offset: 2px; }
-.fb-opt input:checked + span { background: var(--skov); border-color: var(--skov); color: #fff; }
-.fb-ender { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--salvie); margin-top: 8px; }
+.fb-opt input:checked + span { background: var(--skov); color: #fff; }
+.fb-ender { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--ink2); margin-top: 6px; }
 .fb-skala-5 + .fb-ender { max-width: 420px; }
-textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--kant); border-radius: 10px; padding: 12px 14px; resize: vertical; }
-textarea::placeholder { color: #747a66; }
-textarea:focus { outline: 2px solid var(--skov); outline-offset: 1px; }
-.fb-ring { display: flex; align-items: center; gap: 12px; margin: 22px 0 0; cursor: pointer; font-weight: 500; position: relative; }
-.fb-ring input { position: absolute; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
-.fb-boks { width: 24px; height: 24px; border: 1px solid #a8a08f; border-radius: 6px; background: var(--bg); flex: none; display: grid; place-items: center; }
+textarea { width: 100%; font: inherit; color: var(--ink); background: var(--band); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; resize: vertical; }
+textarea::placeholder { color: #8a837b; }
+textarea:focus { outline: 2px solid var(--skov); outline-offset: 1px; background: #fff; }
+.fb-ring { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; cursor: pointer; font-weight: 500; position: relative; }
+.fb-ring input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.fb-boks { width: 22px; height: 22px; border: 1px solid var(--kant); border-radius: 6px; background: #fff; flex: none; display: grid; place-items: center; }
 .fb-ring input:checked + .fb-boks { background: var(--skov); border-color: var(--skov); }
 .fb-ring input:checked + .fb-boks::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
 .fb-ring input:focus-visible + .fb-boks { outline: 2px solid var(--skov); outline-offset: 2px; }
-.fb-send { margin: 26px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-.knap { font: 500 17px/1 var(--sans); background: var(--skov); color: #fff; border: 0; border-radius: 999px; padding: 16px 28px; cursor: pointer; transition: background .15s; }
+.fb-send { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.knap { font: 500 14.5px/1 var(--sans); background: var(--skov); color: #fff; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; transition: background .15s; }
 .knap:hover:not(:disabled) { background: var(--skov-h); }
-.knap:disabled { background: #a9b0a4; cursor: not-allowed; }
-.fb-fejl { color: var(--fejl); font-size: 15px; }
-.fb-note { font-size: 13.5px; color: var(--salvie); margin: 14px 0 0; }
-.fb-tak p { margin: 10px 0 0; font-size: 18px; color: var(--ink2); }
-.linkknap { font: 500 16px/1.4 var(--sans); color: var(--skov); background: none; border: 0; padding: 0; margin-top: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.knap:disabled { background: #b7beb4; cursor: not-allowed; }
+.fb-fejl { color: var(--fejl); font-size: 13px; }
+.fb-note { font-size: 12px; color: var(--ink2); margin: 12px 0 0; }
+.fb-tak p { margin: 8px 0 0; font-size: 14.5px; color: var(--ink2); }
+.linkknap { font: 500 14px/1.4 var(--sans); color: var(--skov); background: none; border: 0; padding: 0; margin-top: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
-section.blok { margin: 64px 0 0; }
-h2 { font: 500 clamp(28px, 5.6vw, 36px)/1.1 var(--serif); margin: 0 0 14px; letter-spacing: -0.01em; text-wrap: balance; }
-.ord ul { margin: 0; padding: 0 0 0 1.1em; }
-.ord li { margin: 0 0 10px; padding-left: 4px; max-width: 38em; }
-.ord li::marker { color: var(--salvie); }
-.ord h2 + ul { margin-bottom: 40px; }
-.ord .afsnit { margin: 0 0 36px; max-width: 38em; }
+/* Hvad nu: tre celler som i ugerapporten */
+.noter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .noter { grid-template-columns: 1fr; } }
+.noter > div { padding: 20px 22px; box-shadow: inset -1px -1px 0 var(--linje); min-width: 0; }
+.noter .lbl { display: block; font-size: 13px; font-weight: 500; color: var(--skov); margin-bottom: 10px; }
+.punkter { margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+.punkter li { line-height: 1.5; max-width: 60ch; }
+.punkter li::marker { color: var(--skov); }
+.signatur { font-size: 13px; color: var(--ink2); margin: 10px 0 0; }
 
-/* Se alle detaljer: behandlinger, graf, bookinglisten og genbookinger, foldet sammen som standard */
-details.detaljer { margin: 64px 0 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--linje); }
-details.detaljer > summary { padding: 18px 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 clamp(26px, 5vw, 32px)/1.1 var(--serif); }
-details.detaljer > summary svg { flex: none; transition: transform .2s; }
-details.detaljer[open] > summary svg { transform: rotate(180deg); }
-details.detaljer[open] { padding-bottom: 36px; }
-details.detaljer > section.blok:first-of-type { margin-top: 20px; }
-details.detaljer section.blok { margin-top: 48px; }
-.aflyste { margin: 14px 0 0; color: var(--ink2); font-size: 15px; }
-.signatur { font: italic 500 24px/1.3 var(--serif); margin: 8px 0 0; }
-.signatur span { display: block; font: 400 15px/1.5 var(--sans); color: var(--ink2); }
-
-.forkl-graf { color: var(--ink2); margin: 0 0 10px; font-size: 15.5px; }
-.legende { display: flex; gap: 18px; font-size: 14px; color: var(--ink2); margin: 4px 0 6px; }
-.legende i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
-.graf { margin: 0 -4px; }
-
-.beh { border-top: 1px solid var(--ink); }
-.beh > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid var(--linje); }
-.beh b { font-weight: 500; }
-.beh .k { font-variant-numeric: lining-nums tabular-nums; text-align: right; font-weight: 500; }
-.beh .f { grid-column: 1 / -1; font-size: 14px; color: var(--ink2); }
-.beh .bar { grid-column: 1 / -1; height: 6px; background: var(--band); border-radius: 3px; overflow: hidden; }
-.beh .bar i { display: block; height: 100%; background: var(--skov); border-radius: 3px; }
-
-.maal > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--linje); }
-.maal { border-top: 1px solid var(--ink); }
-.maal .k { font-weight: 500; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
-.maal .f { grid-column: 1 / -1; font-size: 14px; color: var(--ink2); }
+/* Mod de aftalte mål */
+.maal > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 22px; border-bottom: 1px solid var(--linje); }
+.maal > div:last-child { border-bottom: 0; }
+.maal .k { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; color: var(--skov); }
+.maal .f { grid-column: 1 / -1; font-size: 12px; color: var(--ink2); }
 .maal .kort { color: var(--fejl); }
 
-details.bk { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--linje); }
-details.bk > summary { padding: 18px 0; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-details.bk > summary b { font: 500 26px/1.1 var(--serif); }
-details.bk > summary span { font-size: 14px; color: var(--ink2); white-space: nowrap; display: inline-flex; gap: 8px; align-items: center; }
-.bkl { margin: 0; padding: 0; list-style: none; }
-.bkl li { display: grid; grid-template-columns: 92px 1fr auto; gap: 2px 14px; padding: 12px 0; border-top: 1px solid var(--linje); font-size: 15px; align-items: baseline; break-inside: avoid; }
-.bkl .dato { color: var(--ink2); font-variant-numeric: lining-nums tabular-nums; }
-.bkl .kn { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
-.bkl .meta { grid-column: 2 / 3; color: var(--ink2); font-size: 14px; }
-.bkl .pris { grid-column: 3; grid-row: 1; text-align: right; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
-.bkl li.hoved { padding: 6px 0 8px; border-top: 0; font-size: 13px; color: var(--ink2); }
-.bkl li.hoved span:last-child { grid-column: 3; text-align: right; white-space: nowrap; }
-.bkl .st { grid-row: 2; grid-column: 3; font-size: 13.5px; text-align: right; white-space: nowrap; }
-.bkl .st.aflyst { color: #7c7666; text-decoration: line-through; }
-.bkl .st.kommende { color: var(--salvie); }
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary svg { transition: transform .2s cubic-bezier(.2,.8,.2,1); flex: none; }
+details[open] > summary svg { transform: rotate(180deg); }
 
-.afr { border-top: 1px solid var(--ink); }
-.afr > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid var(--linje); }
-.afr .k { font-weight: 500; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
-.afr .f { grid-column: 1 / -1; font-size: 14px; color: var(--ink2); }
-.note { font-size: 14.5px; color: var(--ink2); margin: 12px 0 0; }
-.udkast { margin: 0 0 14px; padding: 10px 14px; background: var(--band); border-left: 3px solid var(--fejl); font-size: 14.5px; color: var(--ink); }
-.kunpreview { margin: 0 0 14px; padding: 10px 14px; background: var(--band); border-left: 3px solid var(--skov); font-size: 14.5px; color: var(--ink); }
-.tabelwrap { overflow-x: auto; margin-top: 14px; }
-table.afl { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
-table.afl th, table.afl td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--linje); font-variant-numeric: lining-nums tabular-nums; }
+/* Se alle detaljer: ét ark, foldet sammen som standard */
+details.detaljer { margin: 28px 0 0; background: var(--flade); border: 1px solid var(--linje); border-radius: var(--radius); box-shadow: var(--skygge); overflow: hidden; }
+details.detaljer > summary { padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; }
+details.detaljer[open] > summary { border-bottom: 1px solid var(--linje); }
+details.detaljer > section.blok { margin: 0; padding: 20px 22px; border-bottom: 1px solid var(--linje); }
+details.detaljer > section.blok:last-of-type { border-bottom: 0; }
+.forkl-graf { color: var(--ink2); margin: -6px 0 10px; font-size: 12px; }
+.legende { display: flex; gap: 16px; font-size: 12px; color: var(--ink2); margin: 4px 0 6px; flex-wrap: wrap; }
+.legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.graf { margin: 0 -4px; }
+.aflyste { margin: 12px 0 0; color: var(--ink2); font-size: 13px; }
+
+.beh > div { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 12px 0; border-bottom: 1px solid var(--linje); }
+.beh > div:last-child { border-bottom: 0; }
+.beh .k { font-variant-numeric: tabular-nums; text-align: right; font-weight: 500; }
+.beh .f { grid-column: 1 / -1; font-size: 12px; color: var(--ink2); }
+.beh .bar { grid-column: 1 / -1; height: 8px; background: var(--band); border-radius: 999px; overflow: hidden; }
+.beh .bar i { display: block; height: 100%; background: var(--skov); border-radius: 999px; }
+
+.bkl { margin: 0; padding: 0; list-style: none; }
+.bkl li { display: grid; grid-template-columns: 92px 1fr auto; gap: 2px 14px; padding: 10px 0; border-top: 1px solid var(--linje); font-size: 13.5px; align-items: baseline; break-inside: avoid; }
+.bkl .dato { color: var(--ink2); font-variant-numeric: tabular-nums; }
+.bkl .kn { font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.bkl .meta { grid-column: 2 / 3; color: var(--ink2); font-size: 12.5px; }
+.bkl .pris { grid-column: 3; grid-row: 1; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bkl li.hoved { padding: 4px 0 8px; border-top: 0; font-size: 12px; color: var(--ink2); }
+.bkl li.hoved span:last-child { grid-column: 3; text-align: right; white-space: nowrap; }
+.bkl .st { grid-row: 2; grid-column: 3; font-size: 12.5px; text-align: right; white-space: nowrap; }
+.bkl .st.aflyst { color: #9a9287; text-decoration: line-through; }
+.bkl .st.kommende { color: var(--ink2); }
+
+/* Afregning: celler som i ugerapporten */
+.afr { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); background: var(--flade); border: 1px solid var(--linje); border-radius: var(--radius); box-shadow: var(--skygge); overflow: hidden; }
+.afr > div { display: flex; flex-direction: column; padding: 20px 22px; box-shadow: inset -1px -1px 0 var(--linje); min-width: 0; }
+.afr b { font-weight: 400; font-size: 13px; }
+.afr .k { font-size: 22px; color: var(--skov); font-variant-numeric: tabular-nums; margin: 6px 0 4px; line-height: 1.15; }
+.afr .f { font-size: 12px; color: var(--ink2); line-height: 1.45; }
+.note { font-size: 12px; color: var(--ink2); margin: 10px 0 0; }
+.udkast, .kunpreview { margin: 0 0 12px; padding: 10px 14px; background: var(--band); border-left: 3px solid var(--fejl); border-radius: 0 8px 8px 0; font-size: 13px; color: var(--ink); }
+.kunpreview { border-left-color: var(--skov); }
+details.alle { margin-top: 12px; background: var(--flade); border: 1px solid var(--linje); border-radius: 12px; }
+details.alle > summary { padding: 12px 16px; font-weight: 500; font-size: 13.5px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.tabelwrap { overflow-x: auto; padding: 0 16px 12px; }
+table.afl { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13px; }
+table.afl th, table.afl td { text-align: left; padding: 8px 8px 8px 0; border-bottom: 1px solid var(--linje); font-variant-numeric: tabular-nums; }
 table.afl th { font-weight: 500; color: var(--ink2); }
 table.afl .r { text-align: right; }
 table.afl td:first-child, table.afl td.r { white-space: nowrap; }
-.afd { margin-top: 8px; }
 
-.slut { margin: 72px 0 0; padding: 28px 0 48px; border-top: 1px solid var(--linje); display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; }
-.kilde { font-size: 13.5px; color: var(--salvie); margin: 0; max-width: 34em; }
-.paamind { margin: 20px 0 0; font-size: 15.5px; }
+.slut { margin: 28px 0 0; padding: 0 0 44px; }
+.kilde { font-size: 12px; color: var(--ink2); margin: 0; }
+.paamind { margin: 20px 0 0; font-size: 14px; }
 
 .besked { min-height: 70vh; display: grid; place-items: center; text-align: center; padding: 40px 20px; }
-.besked h1 { margin: 0; font-size: clamp(32px, 7vw, 44px); }
-.besked p { color: var(--ink2); max-width: 28em; margin: 14px auto 0; }
-.laeser { color: var(--salvie); font: italic 500 22px/1.3 var(--serif); }
+.besked h1 { margin: 0; font-size: 22px; }
+.besked p { color: var(--ink2); max-width: 28em; margin: 10px auto 0; }
+.laeser { color: var(--ink2); font-size: 15px; }
 
 @media (max-width: 560px) {
-  body { font-size: 16.5px; }
-  h1 { margin-top: 40px; }
-  .cap { font-size: 13.5px; }
   .fb-skala-11 { grid-template-columns: repeat(6, 1fr); }
-  .fb-opt span { height: 50px; }
   .knap { width: 100%; }
-  .bkl li { grid-template-columns: 70px 1fr auto; }
-  .ordm { display: none; }
-  .bokse { grid-template-columns: 1fr; }
-  .boks.stor { padding: 20px 20px 22px; }
+  .bkl li { grid-template-columns: 64px 1fr auto; }
+  .boks.stor .tal { font-size: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
-/* PDF: samme side, uden spørgsmål og knapper, alt foldet ud */
-html.udskrift body { font-size: 15px; background: #fff; }
-html.udskrift .band, html.udskrift .paamind, html.udskrift details > summary svg, html.udskrift details.bk > summary span, html.udskrift .forh, html.udskrift details.detaljer > summary { display: none !important; }
-html.udskrift details.detaljer { border: 0; margin-top: 0; padding-bottom: 0; }
-html.udskrift h1 { margin-top: 28px; font-size: 48px; }
-html.udskrift section.blok { margin-top: 36px; }
+/* PDF: samme side, uden spørgsmål og knapper, alt foldet ud. Ingen box-shadow i PDF (giver grå bokse), så kanter i stedet. */
+html.udskrift body { font-size: 12.5px; background: #fff; }
+html.udskrift .band, html.udskrift .paamind, html.udskrift details > summary svg, html.udskrift .forh, html.udskrift details.detaljer > summary { display: none !important; }
+html.udskrift .ark, html.udskrift .afr, html.udskrift details.detaljer, html.udskrift details.alle { box-shadow: none !important; }
+html.udskrift .boks, html.udskrift .noter > div, html.udskrift .afr > div { box-shadow: none !important; border-right: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+html.udskrift details.detaljer { margin-top: 20px; }
+html.udskrift section.blok { margin-top: 20px; }
 html.udskrift h2 { break-after: avoid-page; }
-html.udskrift .beh > div, html.udskrift .ord li, html.udskrift .afr > div { break-inside: avoid; }
+html.udskrift .beh > div, html.udskrift .afr > div, html.udskrift .bokse, html.udskrift .noter { break-inside: avoid; }
 html.udskrift section.blok.lang { break-inside: auto; }
-html.udskrift .slut { margin-top: 36px; padding-bottom: 0; }
+html.udskrift .slut { margin-top: 20px; padding-bottom: 0; }
 html.udskrift .graf svg text { font-size: 11px; }
 html.udskrift section.blok.kort { break-inside: avoid-page; }
-table.bkt { border-collapse: collapse; width: 100%; font-size: 10.5px; line-height: 1.3; border-top: 1px solid var(--ink); }
-table.bkt th, table.bkt td { text-align: left; padding: 4px 6px 4px 0; border-bottom: 1px solid var(--linje); font-variant-numeric: lining-nums tabular-nums; vertical-align: top; }
+table.bkt { border-collapse: collapse; width: 100%; font-size: 13px; line-height: 1.4; }
+.bk-tabel { padding: 0; margin: 0 -22px; }
+.bk-tabel table.bkt th:first-child, .bk-tabel table.bkt td:first-child { padding-left: 22px; }
+.bk-tabel table.bkt th:last-child, .bk-tabel table.bkt td:last-child { padding-right: 22px; }
+table.bkt td.stc { white-space: nowrap; }
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--skov); margin-right: 7px; vertical-align: 1px; }
+.dot.soon { background: var(--lys); box-shadow: inset 0 0 0 1px var(--kant); }
+.bkl { display: none; }
+@media (max-width: 760px) { .bk-tabel { display: none; } .bkl { display: block; } }
+html.udskrift table.bkt { font-size: 10px; line-height: 1.3; }
+html.udskrift .bk-tabel { margin: 0; }
+table.bkt th, table.bkt td { text-align: left; padding: 9px 10px 9px 0; border-bottom: 1px solid var(--linje); font-variant-numeric: tabular-nums; vertical-align: top; }
+table.bkt th { font-size: 12px; }
+html.udskrift table.bkt th, html.udskrift table.bkt td { padding: 4px 6px 4px 0; }
 table.bkt th { font-weight: 500; color: var(--ink2); }
 table.bkt .r { text-align: right; }
 table.bkt tr { break-inside: avoid; }
-table.bkt tr.aflyst td { color: #7c7666; }
 table.bkt thead { display: table-header-group; }
-html.udskrift table.afl { min-width: 0; font-size: 10.5px; line-height: 1.3; border-top: 1px solid var(--ink); }
+html.udskrift table.afl { min-width: 0; font-size: 10px; line-height: 1.3; }
 html.udskrift table.afl th, html.udskrift table.afl td { padding: 4px 6px 4px 0; }
 html.udskrift table.afl tr { break-inside: avoid; }
 html.udskrift table.afl thead { display: table-header-group; }
-html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
+html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
 </style>
 </head>
 <body>
@@ -236,6 +237,22 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
   var MON = ['jan.', 'feb.', 'mar.', 'apr.', 'maj', 'jun.', 'jul.', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
   var MONL = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
   var WD = ['søn', 'man', 'tir', 'ons', 'tor', 'fre', 'lør'];
+  /* Noterne vises som punkter som i ugerapporten. Er teksten allerede delt i punkter, bruges de. Er den ét afsnit, bliver hver sætning et punkt.
+     Efter tal, kr., kl. og lignende slutter sætningen kun, hvis næste ord ikke er et tal. Samme regel som byggescriptets tælling. */
+  var FORK = /^(\d+|kr|kl|ca|nr|pr|ekskl|inkl|jan|feb|mar|apr|jun|jul|aug|sep|okt|nov|dec)$/i;
+  function punkter(a) {
+    var ud = [], liste = [].concat(a || []).map(function (t) { return String(t || '').trim(); }).filter(Boolean);
+    if (liste.length > 1) return liste;
+    liste.forEach(function (t) {
+      var start = 0, re = /[.?!]\s+(?=[A-ZÆØÅ0-9])/g, m;
+      while ((m = re.exec(t))) {
+        if (/\d/.test(t.charAt(re.lastIndex)) && FORK.test(t.slice(start, m.index).split(/\s+/).pop())) continue;
+        ud.push(t.slice(start, m.index + 1).trim()); start = re.lastIndex;
+      }
+      if (t.slice(start).trim()) ud.push(t.slice(start).trim());
+    });
+    return ud;
+  }
   function nf(v, dec) { return new Intl.NumberFormat('da-DK', { minimumFractionDigits: dec || 0, maximumFractionDigits: dec || 0 }).format(v); }
   function ok(v) { return v != null && isFinite(v); }
   function kr(v) { return ok(v) ? nf(Math.round(v)) + '\u00a0kr.' : 'ikke målt'; }
@@ -270,6 +287,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
   }
 
   if (PDF) { document.documentElement.classList.add('udskrift'); vis(window.RAPPORT_PDF, { pdf: true }); }
+  else if (window.RAPPORT_VIS) vis(window.RAPPORT_VIS.data, { preview: true, vis: true, sp: window.RAPPORT_VIS.sp || [] }); // trackerens visning
   else if (!RID || !K) besked('Linket mangler en del', 'Skriv til os, så sender vi et nyt link til rapporten.');
   else api({ api: 'rapport', r: RID, k: K }).then(function (j) {
     if (!j.ok) { var f = FEJL[j.error] || ['Linket virker ikke', 'Skriv til os, så sender vi et nyt link til rapporten.']; besked(f[0], f[1]); return; }
@@ -291,7 +309,9 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var bs = KL.bookingsystem || '';
     var ans = KL.ansvarlig || '';
 
-    document.title = 'Månedsrapport: ' + KL.navn + ', ' + mdr + ' ' + P.til.slice(0, 4);
+    var uge = P.type !== 'maaned';
+    var sp = o.sp || (uge ? [] : ['nps', 'resultater', 'samarbejde', 'rapport']); // ugerapporten har ingen spørgsmål
+    document.title = (uge ? 'Ugerapport: ' + KL.navn + ', ' + (P.kontekst || P.titel) : 'Månedsrapport: ' + KL.navn + ', ' + mdr + ' ' + P.til.slice(0, 4));
 
     /* Alle kronebeløb vises ekskl. moms (pris delt med 1,25), så de passer med afregningen. Annoncekroner fra Meta er uden moms. */
     function ex(v) { return v / 1.25; }
@@ -299,7 +319,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var kKunder = uniq(kommende.map(function (b) { return b.k; }));
     function gange(v) { return nf(v / spend, 1); }
     /* Den store boks læses som sætningen "Booket for X kr. ekskl. moms". De små har tallet først og den korte tekst under. */
-    function boks(lbl, tal, sub, kl) { return '<div class="boks' + (kl ? ' ' + kl : '') + '">' + (kl === 'stor' ? '<span class="lbl">' + esc(lbl) + '</span><span class="tal">' + tal + '</span>' : '<span class="tal">' + tal + '</span><span class="lbl">' + esc(lbl) + '</span>') + (sub || '') + '</div>'; }
+    function boks(lbl, tal, sub, kl) { return '<div class="boks' + (kl ? ' ' + kl : '') + '"><span class="lbl">' + esc(lbl) + '</span><span class="tal">' + tal + '</span>' + (sub || '') + '</div>'; }
     /* Toppen: tallene regnes her fra datafilen og skrives aldrig ind. Gange-tallene rundes til én decimal. */
     var bokse = boks('Booket for', kr(bookEx), '<span class="sub">ekskl. moms</span>' + (spend ? '<span class="gange">I har fået pengene <b>' + gange(bookEx) + '</b> gange igen</span>' : ''), 'stor') +
       boks('Allerede kommet ind', kr(realEx), '<span class="sub">ekskl. moms' + (spend ? ', ' + gange(realEx) + ' gange igen' : '') + '</span>') +
@@ -327,31 +347,38 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var uger = Object.keys(um).sort().map(function (k) { return um[k]; });
 
     var tx = D.tekst || {};
-    function afsnit(a) { var t = [].concat(a || []).join(' ').trim(); return t ? '<p class="afsnit">' + esc(t) + '</p>' : ''; }
+    function afsnit(a) { var p = punkter(a); return p.length ? '<ul class="punkter">' + p.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
 
     var h = '';
-    if (o.preview) h += '<div class="forh" role="note"><div class="wrap">Forhåndsvisning til Plus Booket. Svar på spørgsmålene bliver ikke gemt.</div></div>';
-    h += '<div class="wrap"><header class="top"><span class="logo" aria-label="Plus Booket"><span class="mono">P<b>B</b><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z" fill="#84896C"/></svg></span><span class="ordm">PLUS BOOKET</span></span>' +
-      '<span class="datapr">Data pr. ' + esc(day(D.data_pr)) + '</span></header>' +
-      '<h1>' + esc(P.titel) + ' hos <em>' + esc(KL.navn) + '</em></h1>' +
-      '<div class="bokse">' + bokse + '</div>' +
+    if (o.preview) h += '<div class="forh" role="note"><div class="wrap">' + (o.vis ? 'Visning i trackeren.' : 'Forhåndsvisning til Plus Booket.') + (sp.length ? ' Svar på spørgsmålene bliver ikke gemt.' : '') + '</div></div>';
+    var fraD = d12(P.fra), tilD = d12(P.til);
+    var periodeTxt = fraD.getUTCMonth() === tilD.getUTCMonth() ? fraD.getUTCDate() + '. til ' + tilD.getUTCDate() + '. ' + MONL[tilD.getUTCMonth()] + ' ' + tilD.getUTCFullYear()
+      : fraD.getUTCDate() + '. ' + MONL[fraD.getUTCMonth()] + ' til ' + tilD.getUTCDate() + '. ' + MONL[tilD.getUTCMonth()] + ' ' + tilD.getUTCFullYear();
+    h += '<div class="wrap"><header class="top"><div><p class="brand">Plus Booket · Klientrapport</p><h1>' + esc(P.titel) + '</h1>' +
+      '<p class="periode">' + esc(KL.navn) + ' · ' + esc(periodeTxt) + '</p></div><span class="datapr">Data pr. ' + esc(day(D.data_pr)) + '</span></header>' +
+      '<section class="blok"><h2>Hvad annoncerne gav</h2>' +
+      '<div class="ark bokse">' + bokse + '</div>' +
       (spend ? '<p class="smaat">Vi har brugt ' + nf(Math.round(spend)) + '\u00a0kr. ekskl. moms på annoncer.</p>' : '') +
-      '<p class="smaat smaat2">Tallene er ekskl. moms.</p></div>';
+      '<p class="smaat smaat2">Tallene er ekskl. moms.</p></section></div>';
 
-    if (!o.pdf) h += '<div class="band" id="vurdering"><div class="wrap" id="fb"></div></div>';
+    if (!o.pdf && sp.length) h += '<div class="band" id="vurdering"><div class="wrap" id="fb"></div></div>';
 
     h += '<div class="wrap">';
-    h += '<section class="blok ord"><h2>Det gjorde vi i ' + mdr + '</h2>' + afsnit(tx.gjorde) + '<h2>Det ser vi</h2>' + afsnit(tx.ser) +
-      '<h2>' + (P.type === 'maaned' ? 'I ' + naeste : 'Næste uge') + '</h2>' + afsnit(tx.naeste) +
-      (ans ? '<p class="signatur">' + esc(ans) + '<span>Plus Booket</span></p>' : '') + '</section>';
+    h += '<section class="blok ord"><h2>Hvad nu</h2><div class="ark noter">' +
+      '<div><span class="lbl">Det gjorde vi i ' + esc(uge ? (P.kontekst || 'ugen') : mdr) + '</span>' + afsnit(tx.gjorde) + '</div>' +
+      '<div><span class="lbl">Det ser vi</span>' + afsnit(tx.ser) + '</div>' +
+      '<div><span class="lbl">' + (P.type === 'maaned' ? 'I ' + naeste : 'Næste uge') + '</span>' + afsnit(tx.naeste) + '</div></div>' +
+      (ans ? '<p class="signatur">' + esc(ans) + ' · Plus Booket</p>' : '') + '</section>';
     h += maalHtml(D, { bookinger: akt.length, booket_vaerdi: bookEx, nye_kunder: nyK, pris_pr_booking: akt.length ? spend / akt.length : null }, P);
 
     function prisTxt(b) { return b.pris != null ? kr(b.pris) : 'ingen pris'; } // inkl. moms, som i bookingsystemet
-    var bListe = o.pdf
-      ? '<table class="bkt"><thead><tr><th>Aftale</th><th>Navn</th><th>Behandling</th><th>Kundetype</th><th class="r">Pris inkl. moms</th><th>Status</th></tr></thead><tbody>' + akt.map(function (b) {
-          return '<tr><td>' + day(b.aftale) + '</td><td>' + esc(b.navn || 'Kunde ' + b.k) + '</td><td>' + esc(b.behandling) + '</td><td>' + esc(b.kunde) + '</td><td class="r">' + prisTxt(b) + '</td><td>' + esc(b.status) + '</td></tr>';
-        }).join('') + '</tbody></table>'
-      : '<ul class="bkl"><li class="hoved" aria-hidden="true"><span>Aftale</span><span>Navn</span><span>Pris inkl. moms</span></li>' + akt.map(function (b) {
+    /* Bookingerne som tabel som i ugerapporten (computer og PDF) og som liste på mobil. Prisen inkl. moms som i Gecko. */
+    var dot = function (st) { return '<i class="dot' + (st === 'Kommende' ? ' soon' : '') + '"></i>'; };
+    var bTabel = '<div class="tabelwrap bk-tabel"><table class="bkt"><thead><tr><th>Booket den</th><th>Aftale</th><th>Behandling</th><th>Navn</th><th>Kundetype</th><th class="r">Pris inkl. moms</th><th>Status</th></tr></thead><tbody>' + akt.map(function (b) {
+        return '<tr><td>' + day(b.booket) + '</td><td>' + WD[d12(b.aftale).getUTCDay()] + ' ' + day(b.aftale) + '</td><td>' + esc(b.behandling) + '</td><td class="kn">' + esc(b.navn || 'Kunde ' + b.k) + '</td><td>' + esc(b.kunde) + '</td><td class="r">' + prisTxt(b) + '</td><td class="stc">' + dot(b.status) + esc(b.status) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    var bListe = o.pdf ? bTabel : bTabel +
+      '<ul class="bkl"><li class="hoved" aria-hidden="true"><span>Aftale</span><span>Navn</span><span>Pris inkl. moms</span></li>' + akt.map(function (b) {
           return '<li><span class="dato">' + day(b.aftale) + '</span><span class="kn">' + esc(b.navn || 'Kunde ' + b.k) + '</span><span class="pris">' + prisTxt(b) + '</span>' +
             '<span class="meta">' + esc(b.behandling) + ' · ' + esc(b.kunde) + '</span><span class="st' + (b.status === 'Kommende' ? ' kommende' : '') + '">' + esc(b.status) + '</span></li>';
         }).join('') + '</ul>';
@@ -368,7 +395,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       '<section class="blok"><h2>Genbookinger</h2><p>' + nf(genK) + ' af de ' + nf(kunder) + ' kunder fra annoncerne har allerede booket igen' + (ekstra ? ', i alt ' + nf(ekstra) + ' ' + pl(ekstra, 'booking', 'bookinger') + ' mere' : '') + '.</p></section>' +
       '</details>';
     h += afregningHtml(D.afregning, o);
-    if (!o.pdf) h += '<p class="paamind" id="paamind" hidden>Har du et halvt minut? <a href="#vurdering">Giv os din vurdering af ' + esc(mdr) + '</a>.</p>';
+    if (!o.pdf && sp.length) h += '<p class="paamind" id="paamind" hidden>Har du et halvt minut? <a href="#vurdering">Giv os din vurdering af ' + esc(mdr) + '</a>.</p>';
     h += '<footer class="slut">' +
       '<p class="kilde">Annoncekronerne kommer fra Meta, bookingerne fra ' + (bs ? esc(bs) + ' via Rediva' : 'Rediva') + '. Data pr. ' + esc(day(D.data_pr)) + ' ' + P.til.slice(0, 4) + '.</p></footer></div>';
     app.innerHTML = h;
@@ -382,7 +409,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var afr = document.getElementById('afregning');
     if (afr && location.hash === '#afregning') afr.scrollIntoView();
 
-    survey(document.getElementById('fb'), { sp: o.sp || ['nps', 'resultater', 'samarbejde', 'rapport'], svar: o.svar, preview: o.preview, kontakt: KL.kontakt, ans: ans, mdr: mdr, naeste: naeste });
+    if (sp.length) survey(document.getElementById('fb'), { sp: sp, svar: o.svar, preview: o.preview, vis: o.vis, kontakt: KL.kontakt, ans: ans, mdr: mdr, naeste: naeste });
   }
 
   function maalHtml(D, v, P) {
@@ -396,7 +423,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       else { kort = x < l.maal; st = kort ? nf(Math.round(x / l.maal * 100)) + ' % af målet' : 'Målet er nået'; }
       return '<div><b>' + k[0] + '</b><span class="k' + (kort ? ' kort' : '') + '">' + esc(st) + '</span><span class="f">' + (ok(x) ? k[1](x) : 'ikke målt') + ' · ' + (k[2] ? 'loft ' : 'mål ') + k[1](l.maal) + '</span></div>';
     });
-    return r.length ? '<section class="blok"><h2>Mod de aftalte mål</h2><div class="maal">' + r.join('') + '</div></section>' : '';
+    return r.length ? '<section class="blok"><h2>Mod de aftalte mål</h2><div class="ark maal">' + r.join('') + '</div></section>' : '';
   }
 
   /* Afregningen vises kun i preview'et, til den er frigivet (til_klient). Backend'en sender den heller ikke til klinikken før. */
@@ -433,15 +460,15 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var s = '<svg width="100%" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Aftaler fra annoncerne pr. uge, mødt op og kommende">';
     uger.forEach(function (x, i) {
       var cx = 4 + i * band + band / 2, a = 0;
-      [['moedt', '#2e4b39'], ['kommende', '#C9CDB9']].forEach(function (p) {
+      [['moedt', '#5d7967'], ['kommende', '#e6e0d7']].forEach(function (p) {
         var v = x[p[0]]; if (!v) return;
         s += '<rect x="' + (cx - bw / 2) + '" y="' + y(a + v) + '" width="' + bw + '" height="' + Math.max(1, y(a) - y(a + v)) + '" rx="3" fill="' + p[1] + '"/>';
         a += v;
       });
-      if (a) s += '<text x="' + cx + '" y="' + (y(a) - 7) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#183312">' + a + '</text>';
-      if (i % every === 0) s += '<text x="' + cx + '" y="' + (H - 9) + '" text-anchor="middle" font-size="11.5" fill="#6A6F54">uge ' + isoWeek(x.uge) + '</text>';
+      if (a) s += '<text x="' + cx + '" y="' + (y(a) - 7) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#2e2926">' + a + '</text>';
+      if (i % every === 0) s += '<text x="' + cx + '" y="' + (H - 9) + '" text-anchor="middle" font-size="11.5" fill="#5f5851">uge ' + isoWeek(x.uge) + '</text>';
     });
-    el.innerHTML = s + '<line x1="0" x2="' + W + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#cfc6b5"/></svg>';
+    el.innerHTML = s + '<line x1="0" x2="' + W + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#d9d2c8"/></svg>';
   }
 
   /* ---------- spørgsmålene ---------- */
@@ -485,6 +512,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
         e.preventDefault(); if (knap.disabled) return;
         var svar = { bedre: f.bedre.value.trim(), andet: f.andet.value.trim(), ring: !!(f.ring && f.ring.checked) };
         sp.forEach(function (id) { svar[id] = +f.querySelector('input[name="' + id + '"]:checked').value; });
+        if (o.vis) { o.svar = svar; tak(svar, true); return; }
         knap.disabled = true; knap.textContent = 'Sender…'; fejl.hidden = true;
         post({ action: 'feedback', r: RID, k: K, svar: svar }).then(function (j) {
           o.svar = svar; tak(svar, j.gemt === false);
