@@ -412,7 +412,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var venter = A.venter && A.venter.length;
     var g = A.garanti || {};
     var gTxt = g.status === 'venter' ? kr(g.vaerdi) : g.status === 'naaet' ? 'Nået ' + day(g.naaet_dato) : g.status === 'ikke-naaet' ? kr(g.mangler) + ' mangler' : g.status === 'overskredet' ? 'Overskredet, dag ' + g.dag : 'Ingen garanti';
-    var gCap = g.status === 'venter' ? 'Besøg ekskl. moms minus annoncekroner pr. ' + day(g.pr) + ' Garantien er nået, hvis opstartsbeløbet er højst det. Fristen er ' + slut(day(g.frist)) : g.status === 'ikke-naaet' ? 'Besøg ekskl. moms minus annoncekroner står på ' + kr(g.vaerdi) + ' og skal nå ' + kr(g.opstart) + slut(' senest ' + day(g.frist)) + ' Indtil da er performance fee 0 kr.' :
+    var gCap = g.status === 'venter' ? 'Besøg minus annoncekroner til og med ' + day(g.pr) + ', ekskl. moms. Garantien er nået, når beløbet er mindst lige så stort som opstartsbeløbet. Fristen er ' + slut(day(g.frist)) : g.status === 'ikke-naaet' ? 'Besøg ekskl. moms minus annoncekroner står på ' + kr(g.vaerdi) + ' og skal nå ' + kr(g.opstart) + slut(' senest ' + day(g.frist)) + ' Indtil da er performance fee 0 kr.' :
       g.status === 'overskredet' ? 'Besøg ekskl. moms minus annoncekroner står på ' + kr(g.vaerdi) + ' og mangler ' + kr(g.mangler) + ' for at nå ' + kr(g.opstart) + '. Vi arbejder gratis videre, til den er nået.' :
       g.status === 'naaet' ? slut('Performance fee løber fra ' + day(g.naaet_dato)) : '';
     var linjer = A.linjer || [];
@@ -425,7 +425,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       '<div><b>Fakturerbare besøg ekskl. moms</b><span class="k">' + kr(A.grundlag_ex) + '</span><span class="f">' + linjer.length + ' besøg tæller med.</span></div>' +
       '<div><b>Performance fee (' + nf(A.sats * 100) + ' %)</b><span class="k">' + (venter ? 'Afventer' : kr(A.fee)) + '</span></div>' +
       '<div><b>Garanti</b><span class="k">' + esc(gTxt) + '</span>' + (gCap ? '<span class="f">' + esc(gCap) + '</span>' : '') + '</div></div>' +
-      '<p class="note">' + (A.laast ? 'Opgørelsen er låst.' : 'Foreløbig opgørelse. Den låses ' + day(A.laases) + ', og indtil da kan udeblivelser stadig markeres.') + '</p>' +
+      (A.laast ? '<p class="note">Opgørelsen er låst.</p>' : '') +
       (linjer.length ? '<details class="alle afd"' + (PDF ? ' open' : '') + '><summary>' + nf(linjer.length) + ' besøg i opgørelsen ' + PIL + '</summary><div class="tabelwrap"><table class="afl"><thead><tr><th>Besøg</th>' + (medNr ? '<th>Booking</th>' : '') + '<th>Behandling</th><th>Kategori</th><th class="r">Beløb ekskl. moms</th>' + (venter ? '' : '<th class="r">Fee</th>') + '</tr></thead><tbody>' +
         linjer.map(function (l) { return '<tr><td>' + tid(l.dato) + '</td>' + (medNr ? '<td>' + esc(l.booking) + '</td>' : '') + '<td>' + esc(l.behandling) + '</td><td>' + esc(l.kategori) + '</td><td class="r">' + kr2(l.beloeb_ex) + '</td>' + (venter ? '' : '<td class="r">' + kr2(l.fee) + '</td>') + '</tr>'; }).join('') +
         '</tbody></table></div></details>' : '') + '</section>';
