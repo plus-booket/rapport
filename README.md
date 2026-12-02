@@ -8,4 +8,4 @@ Samme `index.html` bygger også PDF'en: byggescriptet lægger data ind som `wind
 
 Skrifter: Cormorant Garamond og Jost (SIL Open Font License).
 
-Afregningen vises kun, når data har feltet `afregning`. Byggescriptet regner den ud fra klientlisten (sats, Live-dato, opstartsbeløb) efter "Afregning af resultatgebyr".
+Afregningen vises kun, når data har feltet `afregning`. Byggescriptet regner den ud fra klientlisten (sats, Live-dato, opstartsbeløb) efter "Afregning af resultatgebyr". Klinikken ser den først, når `afregning.til_klient` er true (byggescriptet med `--afregning-til-klient`). Indtil da står den kun i preview'et, og backend'en sender den ikke til klinikkens link. Opfølgningen sendes som klinikkens link med `#afregning`.
