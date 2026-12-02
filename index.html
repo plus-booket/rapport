@@ -55,6 +55,7 @@ h1 em { font-style: italic; color: var(--skov); }
 .boks .gange b { color: var(--skov); font-weight: 700; font-size: 1.3em; font-variant-numeric: lining-nums tabular-nums; }
 .boks .tal + .lbl { margin-top: 2px; }
 .smaat { font-size: 13.5px; color: var(--salvie); margin: 12px 0 0; }
+.smaat2 { margin-top: 4px; max-width: 40em; }
 .navn { font-size: 14.5px; font-weight: 500; letter-spacing: 0.01em; }
 .v { font: 500 clamp(40px, 9vw, 54px)/1.05 var(--serif); font-variant-numeric: lining-nums tabular-nums; margin: 6px 0; letter-spacing: -0.01em; }
 .cap { font-size: 14.5px; line-height: 1.45; color: var(--ink2); }
@@ -338,7 +339,8 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       '<span class="datapr">Data pr. ' + esc(day(D.data_pr)) + '</span></header>' +
       '<h1>' + esc(P.titel) + ' hos <em>' + esc(KL.navn) + '</em></h1>' +
       '<div class="bokse">' + bokse + '</div>' +
-      (spend ? '<p class="smaat">Vi har brugt ' + nf(Math.round(spend)) + '\u00a0kr. ekskl. moms på annoncer.</p>' : '') + '</div>';
+      (spend ? '<p class="smaat">Vi har brugt ' + nf(Math.round(spend)) + '\u00a0kr. ekskl. moms på annoncer.</p>' : '') +
+      '<p class="smaat smaat2">Tallene er ekskl. moms og tæller kun den behandling, annoncen handlede om. Derfor kan de være lavere end i Rediva.</p></div>';
 
     if (!o.pdf) h += '<div class="band" id="vurdering"><div class="wrap" id="fb"></div></div>';
 
