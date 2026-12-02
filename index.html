@@ -55,6 +55,7 @@ section.blok { margin: 28px 0 0; scroll-margin-top: 16px; }
 .boks .sub { display: block; font-size: 12px; color: var(--ink2); line-height: 1.45; }
 .boks .gange { display: block; font-size: 15.5px; margin: 10px 0 0; }
 .boks .gange b { color: var(--skov); font-variant-numeric: tabular-nums; }
+.boks .def { display: block; font-size: 12px; color: var(--ink2); line-height: 1.45; margin: 10px 0 0; max-width: 46ch; }
 .smaat { font-size: 12px; color: var(--ink2); margin: 10px 0 0; }
 .smaat2 { margin-top: 2px; }
 
@@ -80,12 +81,6 @@ section.blok { margin: 28px 0 0; scroll-margin-top: 16px; }
 textarea { width: 100%; font: inherit; color: var(--ink); background: var(--band); border: 1px solid transparent; border-radius: 10px; padding: 10px 12px; resize: vertical; }
 textarea::placeholder { color: #8a837b; }
 textarea:focus { outline: 2px solid var(--skov); outline-offset: 1px; background: #fff; }
-.fb-ring { display: flex; align-items: center; gap: 12px; margin: 20px 0 0; cursor: pointer; font-weight: 500; position: relative; }
-.fb-ring input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
-.fb-boks { width: 22px; height: 22px; border: 1px solid var(--kant); border-radius: 6px; background: #fff; flex: none; display: grid; place-items: center; }
-.fb-ring input:checked + .fb-boks { background: var(--skov); border-color: var(--skov); }
-.fb-ring input:checked + .fb-boks::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2px 2px 0; transform: translateY(-1px) rotate(45deg); }
-.fb-ring input:focus-visible + .fb-boks { outline: 2px solid var(--skov); outline-offset: 2px; }
 .fb-send { margin: 22px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .knap { font: 500 14.5px/1 var(--sans); background: var(--skov); color: #fff; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; transition: background .15s; }
 .knap:hover:not(:disabled) { background: var(--skov-h); }
@@ -107,6 +102,26 @@ textarea:focus { outline: 2px solid var(--skov); outline-offset: 1px; background
 .punkter li { line-height: 1.5; max-width: 60ch; }
 .punkter li::marker { color: var(--skov); }
 .signatur { font-size: 13px; color: var(--ink2); margin: 10px 0 0; }
+
+/* Nøgletal for annonceringen: én række pr. måned, seneste måned fremhævet */
+.kpi { padding: 6px 22px; }
+table.kpit { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+table.kpit th, table.kpit td { text-align: right; padding: 12px 0 12px 16px; border-bottom: 1px solid var(--linje); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.kpit th:first-child, table.kpit td:first-child { text-align: left; padding-left: 0; }
+table.kpit th { font-size: 12px; font-weight: 500; color: var(--ink2); }
+table.kpit tr:last-child td { border-bottom: 0; }
+table.kpit tr.nu td { color: var(--skov); font-weight: 500; }
+table.kpit .kort { display: none; }
+.kpi-def { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; color: var(--ink2); line-height: 1.45; display: grid; gap: 3px; }
+.kpi-def b { font-weight: 500; color: var(--ink); }
+@media (max-width: 560px) {
+  .kpi { padding: 4px 12px; }
+  table.kpit { font-size: 13px; }
+  table.kpit th { font-size: 11px; }
+  table.kpit th, table.kpit td { padding-left: 6px; }
+  table.kpit .lang { display: none; }
+  table.kpit .kort { display: inline; }
+}
 
 /* Mod de aftalte mål */
 .maal > div { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 22px; border-bottom: 1px solid var(--linje); }
@@ -194,7 +209,7 @@ html.udskrift .boks, html.udskrift .noter > div, html.udskrift .afr > div { box-
 html.udskrift details.detaljer { margin-top: 20px; }
 html.udskrift section.blok { margin-top: 20px; }
 html.udskrift h2 { break-after: avoid-page; }
-html.udskrift .beh > div, html.udskrift .afr > div, html.udskrift .bokse, html.udskrift .noter { break-inside: avoid; }
+html.udskrift .beh > div, html.udskrift .afr > div, html.udskrift .bokse, html.udskrift .noter, html.udskrift .kpi { break-inside: avoid; }
 html.udskrift section.blok.lang { break-inside: auto; }
 html.udskrift .slut { margin-top: 20px; padding-bottom: 0; }
 html.udskrift .graf svg text { font-size: 11px; }
@@ -320,14 +335,17 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     var bookEx = ex(booket), realEx = ex(realiseret);
     var kKunder = uniq(kommende.map(function (b) { return b.k; }));
     function gange(v) { return nf(v / spend, 1); }
-    /* Den store boks læses som sætningen "Booket for X kr. ekskl. moms". De små har tallet først og den korte tekst under. */
-    function boks(lbl, tal, sub, kl) { return '<div class="boks' + (kl ? ' ' + kl : '') + '"><span class="lbl">' + esc(lbl) + '</span><span class="tal">' + tal + '</span>' + (sub || '') + '</div>'; }
+    /* Hver boks har navnet, tallet og en kort definition under (Asbjørn og Sebastian 2/12), så ingen er i tvivl om, hvad der tælles. */
+    function boks(lbl, tal, sub, kl, def) { return '<div class="boks' + (kl ? ' ' + kl : '') + '"><span class="lbl">' + esc(lbl) + '</span><span class="tal">' + tal + '</span>' + (sub || '') + (def ? '<span class="def">' + esc(def) + '</span>' : '') + '</div>'; }
     /* Toppen: tallene regnes her fra datafilen og skrives aldrig ind. Gange-tallene rundes til én decimal. */
-    var bokse = boks('Booket for', kr(bookEx), '<span class="sub">ekskl. moms</span>' + (spend ? '<span class="gange">I har fået pengene <b>' + gange(bookEx) + '</b> gange igen</span>' : ''), 'stor') +
-      boks('Allerede kommet ind', kr(realEx), '<span class="sub">ekskl. moms' + (spend ? ', ' + gange(realEx) + ' gange igen' : '') + '</span>') +
-      boks('Bookinger', nf(akt.length)) +
-      boks('Nye kunder', nf(nyK)) +
-      boks('Kunder med en tid, de endnu ikke har været til', nf(kKunder));
+    var iPer = uge ? 'i ugen' : 'i ' + mdr;
+    var bokse = boks('Booket omsætning', kr(bookEx), '<span class="sub">ekskl. moms</span>' + (spend ? '<span class="gange">I har fået pengene <b>' + gange(bookEx) + '</b> gange igen</span>' : ''), 'stor',
+        'Værdien af alle bookinger fra annoncerne ' + iPer + ', også dem der ligger ude i fremtiden.') +
+      boks('Realiseret omsætning', kr(realEx), '<span class="sub">ekskl. moms' + (spend ? ', ' + gange(realEx) + ' gange igen' : '') + '</span>', '',
+        'Værdien af de besøg fra annoncerne ' + iPer + ', der allerede har fundet sted.') +
+      boks('Bookinger', nf(akt.length), '', '', 'Bookinger fra annoncerne ' + iPer + ', som ikke er aflyst.') +
+      boks('Nye kunder', nf(nyK), '', '', 'Kunder, der ikke har været hos jer før.') +
+      boks('Kunder med en tid, de endnu ikke har været til', nf(kKunder), '', '', slut('Kunder fra annoncerne med en tid efter ' + day(D.data_pr)));
     var genK = 0, ekstra = 0, prK = {};
     akt.forEach(function (b) { prK[b.k] = (prK[b.k] || 0) + 1; });
     Object.keys(prK).forEach(function (k) { if (prK[k] > 1) { genK++; ekstra += prK[k] - 1; } });
@@ -352,7 +370,7 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     function afsnit(a) { var p = punkter(a); return p.length ? '<ul class="punkter">' + p.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : ''; }
 
     var h = '';
-    if (o.preview) h += '<div class="forh" role="note"><div class="wrap">' + (o.vis ? 'Visning i trackeren.' : 'Forhåndsvisning til Plus Booket.') + (sp.length ? ' Svar på spørgsmålene bliver ikke gemt.' : '') + '</div></div>';
+    if (o.preview) h += '<div class="forh" role="note"><div class="wrap">' + (o.vis ? 'Visning i trackeren.' + (sp.length ? ' Svar på spørgsmålene bliver ikke gemt.' : '') : 'Forhåndsvisning til Plus Booket. Klinikken ser ikke denne linje' + (sp.length ? ', og svar, du giver her, bliver ikke gemt.' : '.')) + '</div></div>';
     var fraD = d12(P.fra), tilD = d12(P.til);
     var periodeTxt = fraD.getUTCMonth() === tilD.getUTCMonth() ? fraD.getUTCDate() + '. til ' + tilD.getUTCDate() + '. ' + MONL[tilD.getUTCMonth()] + ' ' + tilD.getUTCFullYear()
       : fraD.getUTCDate() + '. ' + MONL[fraD.getUTCMonth()] + ' til ' + tilD.getUTCDate() + '. ' + MONL[tilD.getUTCMonth()] + ' ' + tilD.getUTCFullYear();
@@ -366,11 +384,12 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     if (!o.pdf && sp.length) h += '<div class="band" id="vurdering"><div class="wrap" id="fb"></div></div>';
 
     h += '<div class="wrap">';
-    h += '<section class="blok ord"><h2>Hvad nu</h2><div class="ark noter">' +
+    if (uge) h += '<section class="blok ord"><h2>Hvad nu</h2><div class="ark noter">' +
       '<div><span class="lbl">Det gjorde vi i ' + esc(uge ? (P.kontekst || 'ugen') : mdr) + '</span>' + afsnit(tx.gjorde) + '</div>' +
       '<div><span class="lbl">Det ser vi</span>' + afsnit(tx.ser) + '</div>' +
       '<div><span class="lbl">' + (P.type === 'maaned' ? 'I ' + naeste : 'Næste uge') + '</span>' + afsnit(tx.naeste) + '</div></div>' +
       (ans ? '<p class="signatur">' + esc(ans) + ' · Plus Booket</p>' : '') + '</section>';
+    else h += kpiHtml(D.kpi, P, bs);
     h += maalHtml(D, { bookinger: akt.length, booket_vaerdi: bookEx, nye_kunder: nyK, pris_pr_booking: akt.length ? spend / akt.length : null }, P);
 
     function prisTxt(b) { return b.pris != null ? kr(b.pris) : 'ingen pris'; } // inkl. moms, som i bookingsystemet
@@ -384,7 +403,8 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
           return '<li><span class="dato">' + day(b.aftale) + '</span><span class="kn">' + esc(b.navn || 'Kunde ' + b.k) + '</span><span class="pris">' + prisTxt(b) + '</span>' +
             '<span class="meta">' + esc(b.behandling) + ' · ' + esc(b.kunde) + '</span><span class="st' + (b.status === 'Kommende' ? ' kommende' : '') + '">' + esc(b.status) + '</span></li>';
         }).join('') + '</ul>';
-    h += '<details class="detaljer" id="detaljer"' + (o.pdf ? ' open' : '') + '><summary>Se alle detaljer ' + PIL + '</summary>' +
+    h += afregningHtml(D.afregning, o);
+    h += '<details class="detaljer" id="detaljer"' + (o.pdf ? ' open' : '') + '><summary>Se flere nøgletal ' + PIL + '</summary>' +
       '<section class="blok kort"><h2>Behandlingerne</h2><div class="beh">' + beh.map(function (b) {
         return '<div><b>' + esc(b.navn) + '</b><span class="k">' + nf(b.n) + ' ' + pl(b.n, 'booking', 'bookinger') + '</span><span class="bar"><i style="width:' + (100 * b.n / maxB) + '%"></i></span>' +
           '<span class="f">Booket for ' + kr(b.booket) + ' ekskl. moms' + (b.andre ? ' · uden egne annoncer' : ' · ' + kr(b.spend) + ' ekskl. moms på annoncer' + (b.n ? ' · ' + kr(b.spend / b.n) + ' pr. booking' : '')) + '</span></div>';
@@ -396,7 +416,6 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
       /* Forslag (Sebastian 2/12): genbookinger. Kunder med mere end én booking fra annoncerne, der ikke er aflyst. */
       '<section class="blok"><h2>Genbookinger</h2><p>' + nf(genK) + ' af de ' + nf(kunder) + ' kunder fra annoncerne har allerede booket igen' + (ekstra ? ', i alt ' + nf(ekstra) + ' ' + pl(ekstra, 'booking', 'bookinger') + ' mere' : '') + '.</p></section>' +
       '</details>';
-    h += afregningHtml(D.afregning, o);
     if (!o.pdf && sp.length) h += '<p class="paamind" id="paamind" hidden>Har du et par minutter? <a href="#vurdering">Svar på spørgsmålene om samarbejdet</a>.</p>';
     h += '<footer class="slut">' +
       '<p class="kilde">Annoncekronerne kommer fra Meta, bookingerne fra ' + (bs ? esc(bs) + ' via Rediva' : 'Rediva') + '. Data pr. ' + esc(day(D.data_pr)) + ' ' + P.til.slice(0, 4) + '.</p></footer></div>';
@@ -412,6 +431,30 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     if (afr && location.hash === '#afregning') afr.scrollIntoView();
 
     if (sp.length) survey(document.getElementById('fb'), { sp: sp, svar: o.svar, preview: o.preview, vis: o.vis, kontakt: KL.kontakt, ans: ans });
+  }
+
+  /* Nøgletal for annonceringen (Asbjørn og Sebastian 2/12): én række pr. måned fra datafilen (data.kpi.maaneder).
+     Rækkerne er rå tal fra hver måneds rapport (byggescriptet lægger månedens række til): omsaetning = realiseret omsætning
+     fra annoncerne inkl. moms (samme som boksen), besoeg, genbooket og genbooking_grundlag (ny tid booket inden for 24 timer),
+     annoncekroner (Meta, ekskl. moms) og nye_kunder. Siden regner ekskl. moms, procent, ordreværdi og pris pr. ny kunde. */
+  function kpiHtml(K, P, bs) {
+    if (!K || !K.maaneder || !K.maaneder.length) return '';
+    var aar = String(P.til).slice(0, 4), n = K.maaneder.length;
+    function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+    var r = K.maaneder.map(function (m, i) {
+      var x = d12(m.maaned + '-15'), y = String(m.maaned).slice(0, 4), aTxt = y !== aar ? ' ' + y : '';
+      var oms = ok(m.omsaetning) ? m.omsaetning / 1.25 : null;
+      var gb = m.genbooking_grundlag > 0 ? 100 * m.genbooket / m.genbooking_grundlag : null;
+      var ov = ok(oms) && m.besoeg > 0 ? oms / m.besoeg : null;
+      var pnk = ok(m.annoncekroner) && m.nye_kunder > 0 ? m.annoncekroner / m.nye_kunder : null;
+      return '<tr' + (i === n - 1 ? ' class="nu"' : '') + '><td><span class="lang">' + cap(MONL[x.getUTCMonth()]) + aTxt + '</span><span class="kort">' + cap(MON[x.getUTCMonth()]) + aTxt + '</span></td>' +
+        '<td>' + kr(oms) + '</td><td>' + (ok(gb) ? nf(gb, 1) + '\u00a0%' : 'ikke målt') + '</td><td>' + kr(ov) + '</td><td>' + kr(pnk) + '</td></tr>';
+    }).join('');
+    return '<section class="blok" id="noegletal"><h2>Nøgletal for annonceringen</h2><div class="ark kpi"><table class="kpit"><thead><tr><th>Måned</th><th>Omsætning</th><th>Genbooking</th><th>Ordreværdi</th><th><span class="lang">Pris pr. ny kunde</span><span class="kort">Pr. ny kunde</span></th></tr></thead><tbody>' + r + '</tbody></table></div>' +
+      '<ul class="kpi-def"><li><b>Omsætning:</b> værdien af de besøg fra annoncerne, der har fundet sted i måneden, ekskl. moms og regnet ud fra listepriserne i ' + esc(bs || 'bookingsystemet') + '.</li>' +
+      '<li><b>Genbooking:</b> andel af besøgene fra annoncerne, hvor kunden bookede en ny tid inden for 24 timer.</li>' +
+      '<li><b>Ordreværdi:</b> omsætning pr. besøg fra annoncerne.</li>' +
+      '<li><b>Pris pr. ny kunde:</b> annoncekroner ekskl. moms delt med nye kunder fra annoncerne.</li></ul></section>';
   }
 
   function maalHtml(D, v, P) {
@@ -495,7 +538,6 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     function formular(forud) {
       el.innerHTML = '<form class="fb" novalidate><h2 class="fb-h">Hvordan oplever du samarbejdet?</h2>' +
         '<p class="fb-sub">' + antal + ' korte spørgsmål.</p>' + sp.map(felt).join('') +
-        (o.ans ? '<label class="fb-ring"><input type="checkbox" name="ring" id="fb-ring"><span class="fb-boks" aria-hidden="true"></span><span>Jeg vil gerne have, at ' + esc(o.ans) + ' ringer mig op</span></label>' : '') +
         '<div class="fb-hilsen"><p>Tusind tak, fordi du tager dig tid til at give din feedback. ' + (o.ans ? 'Jeg' : 'Vi') + ' læser selv besvarelserne og tager dem med i vores videre udvikling af Plus Booket.</p>' +
         (o.ans ? '<p>Bedste hilsner<br>' + esc(o.ans) + '</p>' : '') + '</div>' +
         '<div class="fb-send"><button type="submit" class="knap" id="fb-knap">Send til ' + esc(o.ans || 'os') + '</button><span class="fb-hint">Svar på alle ' + antal.toLowerCase() + ' spørgsmål for at sende.</span><span class="fb-fejl" role="alert" hidden>Svaret kom ikke igennem. Tjek forbindelsen, og prøv igen.</span></div>' +
@@ -507,7 +549,6 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
           if (Q[id].type === 'tekst') f.elements[id].value = forud[id];
           else { var i = f.querySelector('input[name="' + id + '"][value="' + forud[id] + '"]'); if (i) i.checked = true; }
         });
-        if (f.ring) f.ring.checked = !!forud.ring;
       }
       function tjek() { knap.disabled = sp.some(function (id) { return !String(f.elements[id].value).trim(); }); hint.hidden = !knap.disabled; }
       f.addEventListener('change', tjek);
@@ -515,7 +556,7 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
       tjek();
       f.addEventListener('submit', function (e) {
         e.preventDefault(); if (knap.disabled) return;
-        var svar = { ring: !!(f.ring && f.ring.checked) };
+        var svar = {}; // Ring mig op er fjernet (2/12): vi ringer selv, når et svar giver grund til det
         sp.forEach(function (id) { var v = f.elements[id].value; svar[id] = Q[id].type === 'tekst' ? v.trim() : +v; });
         if (o.vis) { o.svar = svar; tak(svar, true); return; }
         knap.disabled = true; knap.textContent = 'Sender…'; fejl.hidden = true;
@@ -526,7 +567,7 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     }
     function tak(svar, ikkeGemt) {
       el.innerHTML = '<div class="fb-tak" role="status"><h2 class="fb-h">Tak' + (o.kontakt ? ', ' + esc(o.kontakt) : '') + '</h2>' +
-        '<p>' + (ikkeGemt ? 'Det her er en forhåndsvisning, så svaret blev ikke gemt.' : esc(o.ans ? o.ans + ' har' : 'Vi har') + ' fået dit svar' + (svar.ring && o.ans ? ' og ringer dig op.' : '.')) + '</p>' +
+        '<p>' + (ikkeGemt ? 'Det her er en forhåndsvisning, så svaret blev ikke gemt.' : esc(o.ans ? o.ans + ' har' : 'Vi har') + ' fået dit svar.') + '</p>' +
         '<button type="button" class="linkknap" id="fb-ret">Ændr dit svar</button></div>';
       el.querySelector('#fb-ret').onclick = function () { formular(svar); };
       var p = document.getElementById('paamind'); if (p) p.hidden = true;
