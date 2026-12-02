@@ -270,6 +270,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
   }
 
   if (PDF) { document.documentElement.classList.add('udskrift'); vis(window.RAPPORT_PDF, { pdf: true }); }
+  else if (window.RAPPORT_VIS) vis(window.RAPPORT_VIS.data, { preview: true, vis: true, sp: window.RAPPORT_VIS.sp || [] }); // trackerens visning
   else if (!RID || !K) besked('Linket mangler en del', 'Skriv til os, så sender vi et nyt link til rapporten.');
   else api({ api: 'rapport', r: RID, k: K }).then(function (j) {
     if (!j.ok) { var f = FEJL[j.error] || ['Linket virker ikke', 'Skriv til os, så sender vi et nyt link til rapporten.']; besked(f[0], f[1]); return; }
@@ -291,7 +292,9 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var bs = KL.bookingsystem || '';
     var ans = KL.ansvarlig || '';
 
-    document.title = 'Månedsrapport: ' + KL.navn + ', ' + mdr + ' ' + P.til.slice(0, 4);
+    var uge = P.type !== 'maaned';
+    var sp = o.sp || (uge ? [] : ['nps', 'resultater', 'samarbejde', 'rapport']); // ugerapporten har ingen spørgsmål
+    document.title = (uge ? 'Ugerapport: ' + KL.navn + ', ' + (P.kontekst || P.titel) : 'Månedsrapport: ' + KL.navn + ', ' + mdr + ' ' + P.til.slice(0, 4));
 
     /* Alle kronebeløb vises ekskl. moms (pris delt med 1,25), så de passer med afregningen. Annoncekroner fra Meta er uden moms. */
     function ex(v) { return v / 1.25; }
@@ -330,7 +333,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     function afsnit(a) { var t = [].concat(a || []).join(' ').trim(); return t ? '<p class="afsnit">' + esc(t) + '</p>' : ''; }
 
     var h = '';
-    if (o.preview) h += '<div class="forh" role="note"><div class="wrap">Forhåndsvisning til Plus Booket. Svar på spørgsmålene bliver ikke gemt.</div></div>';
+    if (o.preview) h += '<div class="forh" role="note"><div class="wrap">' + (o.vis ? 'Visning i trackeren.' : 'Forhåndsvisning til Plus Booket.') + (sp.length ? ' Svar på spørgsmålene bliver ikke gemt.' : '') + '</div></div>';
     h += '<div class="wrap"><header class="top"><span class="logo" aria-label="Plus Booket"><span class="mono">P<b>B</b><svg width="9" height="9" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4Z" fill="#84896C"/></svg></span><span class="ordm">PLUS BOOKET</span></span>' +
       '<span class="datapr">Data pr. ' + esc(day(D.data_pr)) + '</span></header>' +
       '<h1>' + esc(P.titel) + ' hos <em>' + esc(KL.navn) + '</em></h1>' +
@@ -338,10 +341,10 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       (spend ? '<p class="smaat">Vi har brugt ' + nf(Math.round(spend)) + '\u00a0kr. ekskl. moms på annoncer.</p>' : '') +
       '<p class="smaat smaat2">Tallene er ekskl. moms.</p></div>';
 
-    if (!o.pdf) h += '<div class="band" id="vurdering"><div class="wrap" id="fb"></div></div>';
+    if (!o.pdf && sp.length) h += '<div class="band" id="vurdering"><div class="wrap" id="fb"></div></div>';
 
     h += '<div class="wrap">';
-    h += '<section class="blok ord"><h2>Det gjorde vi i ' + mdr + '</h2>' + afsnit(tx.gjorde) + '<h2>Det ser vi</h2>' + afsnit(tx.ser) +
+    h += '<section class="blok ord"><h2>Det gjorde vi i ' + esc(uge ? (P.kontekst || 'ugen') : mdr) + '</h2>' + afsnit(tx.gjorde) + '<h2>Det ser vi</h2>' + afsnit(tx.ser) +
       '<h2>' + (P.type === 'maaned' ? 'I ' + naeste : 'Næste uge') + '</h2>' + afsnit(tx.naeste) +
       (ans ? '<p class="signatur">' + esc(ans) + '<span>Plus Booket</span></p>' : '') + '</section>';
     h += maalHtml(D, { bookinger: akt.length, booket_vaerdi: bookEx, nye_kunder: nyK, pris_pr_booking: akt.length ? spend / akt.length : null }, P);
@@ -368,7 +371,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
       '<section class="blok"><h2>Genbookinger</h2><p>' + nf(genK) + ' af de ' + nf(kunder) + ' kunder fra annoncerne har allerede booket igen' + (ekstra ? ', i alt ' + nf(ekstra) + ' ' + pl(ekstra, 'booking', 'bookinger') + ' mere' : '') + '.</p></section>' +
       '</details>';
     h += afregningHtml(D.afregning, o);
-    if (!o.pdf) h += '<p class="paamind" id="paamind" hidden>Har du et halvt minut? <a href="#vurdering">Giv os din vurdering af ' + esc(mdr) + '</a>.</p>';
+    if (!o.pdf && sp.length) h += '<p class="paamind" id="paamind" hidden>Har du et halvt minut? <a href="#vurdering">Giv os din vurdering af ' + esc(mdr) + '</a>.</p>';
     h += '<footer class="slut">' +
       '<p class="kilde">Annoncekronerne kommer fra Meta, bookingerne fra ' + (bs ? esc(bs) + ' via Rediva' : 'Rediva') + '. Data pr. ' + esc(day(D.data_pr)) + ' ' + P.til.slice(0, 4) + '.</p></footer></div>';
     app.innerHTML = h;
@@ -382,7 +385,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
     var afr = document.getElementById('afregning');
     if (afr && location.hash === '#afregning') afr.scrollIntoView();
 
-    survey(document.getElementById('fb'), { sp: o.sp || ['nps', 'resultater', 'samarbejde', 'rapport'], svar: o.svar, preview: o.preview, kontakt: KL.kontakt, ans: ans, mdr: mdr, naeste: naeste });
+    if (sp.length) survey(document.getElementById('fb'), { sp: sp, svar: o.svar, preview: o.preview, vis: o.vis, kontakt: KL.kontakt, ans: ans, mdr: mdr, naeste: naeste });
   }
 
   function maalHtml(D, v, P) {
@@ -485,6 +488,7 @@ html.udskrift .afd > summary { padding: 8px 0; font-size: 13px; }
         e.preventDefault(); if (knap.disabled) return;
         var svar = { bedre: f.bedre.value.trim(), andet: f.andet.value.trim(), ring: !!(f.ring && f.ring.checked) };
         sp.forEach(function (id) { svar[id] = +f.querySelector('input[name="' + id + '"]:checked').value; });
+        if (o.vis) { o.svar = svar; tak(svar, true); return; }
         knap.disabled = true; knap.textContent = 'Sender…'; fejl.hidden = true;
         post({ action: 'feedback', r: RID, k: K, svar: svar }).then(function (j) {
           o.svar = svar; tak(svar, j.gemt === false);
