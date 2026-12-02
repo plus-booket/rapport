@@ -66,7 +66,6 @@ section.blok { margin: 28px 0 0; scroll-margin-top: 16px; }
 .fb-sub { margin: 4px 0 0; color: var(--ink2); font-size: 13px; }
 .fb-q { border: 0; margin: 20px 0 0; padding: 0; min-width: 0; }
 .fb-q legend, .fb-lbl { font-weight: 500; font-size: 14.5px; line-height: 1.4; padding: 0; margin-bottom: 10px; display: block; }
-.fb-valgfri { font-weight: 400; color: var(--ink2); font-size: 12px; white-space: nowrap; }
 .fb-skala { display: grid; gap: 6px; }
 .fb-skala-11 { grid-template-columns: repeat(11, 1fr); }
 .fb-skala-5 { grid-template-columns: repeat(5, 1fr); max-width: 420px; }
@@ -93,6 +92,9 @@ textarea:focus { outline: 2px solid var(--skov); outline-offset: 1px; background
 .knap:disabled { background: #b7beb4; cursor: not-allowed; }
 .fb-fejl { color: var(--fejl); font-size: 13px; }
 .fb-note { font-size: 12px; color: var(--ink2); margin: 12px 0 0; }
+.fb-hint { font-size: 12px; color: var(--ink2); }
+.fb-hilsen { margin: 22px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink2); }
+.fb-hilsen p { margin: 0 0 8px; }
 .fb-tak p { margin: 8px 0 0; font-size: 14.5px; color: var(--ink2); }
 .linkknap { font: 500 14px/1.4 var(--sans); color: var(--skov); background: none; border: 0; padding: 0; margin-top: 12px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -310,7 +312,7 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     var ans = KL.ansvarlig || '';
 
     var uge = P.type !== 'maaned';
-    var sp = o.sp || (uge ? [] : ['nps', 'resultater', 'samarbejde', 'rapport']); // ugerapporten har ingen spørgsmål
+    var sp = o.sp || (uge ? [] : ['vaerdi', 'forbedring', 'mangler', 'nps']); // ugerapporten har ingen spørgsmål
     document.title = (uge ? 'Ugerapport: ' + KL.navn + ', ' + (P.kontekst || P.titel) : 'Månedsrapport: ' + KL.navn + ', ' + mdr + ' ' + P.til.slice(0, 4));
 
     /* Alle kronebeløb vises ekskl. moms (pris delt med 1,25), så de passer med afregningen. Annoncekroner fra Meta er uden moms. */
@@ -395,7 +397,7 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
       '<section class="blok"><h2>Genbookinger</h2><p>' + nf(genK) + ' af de ' + nf(kunder) + ' kunder fra annoncerne har allerede booket igen' + (ekstra ? ', i alt ' + nf(ekstra) + ' ' + pl(ekstra, 'booking', 'bookinger') + ' mere' : '') + '.</p></section>' +
       '</details>';
     h += afregningHtml(D.afregning, o);
-    if (!o.pdf && sp.length) h += '<p class="paamind" id="paamind" hidden>Har du et halvt minut? <a href="#vurdering">Giv os din vurdering af ' + esc(mdr) + '</a>.</p>';
+    if (!o.pdf && sp.length) h += '<p class="paamind" id="paamind" hidden>Har du et par minutter? <a href="#vurdering">Svar på spørgsmålene om samarbejdet</a>.</p>';
     h += '<footer class="slut">' +
       '<p class="kilde">Annoncekronerne kommer fra Meta, bookingerne fra ' + (bs ? esc(bs) + ' via Rediva' : 'Rediva') + '. Data pr. ' + esc(day(D.data_pr)) + ' ' + P.til.slice(0, 4) + '.</p></footer></div>';
     app.innerHTML = h;
@@ -409,7 +411,7 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     var afr = document.getElementById('afregning');
     if (afr && location.hash === '#afregning') afr.scrollIntoView();
 
-    if (sp.length) survey(document.getElementById('fb'), { sp: sp, svar: o.svar, preview: o.preview, vis: o.vis, kontakt: KL.kontakt, ans: ans, mdr: mdr, naeste: naeste });
+    if (sp.length) survey(document.getElementById('fb'), { sp: sp, svar: o.svar, preview: o.preview, vis: o.vis, kontakt: KL.kontakt, ans: ans });
   }
 
   function maalHtml(D, v, P) {
@@ -471,47 +473,50 @@ html.udskrift .afd > summary { padding: 8px 12px; font-size: 12px; }
     el.innerHTML = s + '<line x1="0" x2="' + W + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#d9d2c8"/></svg>';
   }
 
-  /* ---------- spørgsmålene ---------- */
+  /* ---------- spørgsmålene (v3 fra 2/12, Asbjørns forslag): tre korte tekstsvar og anbefalingen. Alle fire skal besvares. ---------- */
   function survey(el, o) {
     var Q = {
-      nps: { type: 11, tekst: 'Hvor sandsynligt er det, at du vil anbefale Plus Booket til en anden klinikejer?', ender: ['Slet ikke', 'Helt sikkert'] },
-      resultater: { type: 5, tekst: 'Hvor tilfreds er du med resultaterne i ' + o.mdr + '?', ender: ['Slet ikke tilfreds', 'Meget tilfreds'] },
-      samarbejde: { type: 5, tekst: 'Hvor nemt er det at arbejde sammen med os?', ender: ['Meget svært', 'Meget nemt'] },
-      rapport: { type: 5, tekst: 'Hvor let er rapporten at forstå?', ender: ['Meget svær', 'Meget let'] }
+      vaerdi: { type: 'tekst', tekst: 'Hvad har været det mest værdifulde for din klinik ved samarbejdet med Plus Booket den seneste måned?' },
+      forbedring: { type: 'tekst', tekst: 'Hvad i vores nuværende leverance kunne du godt tænke dig, at vi gjorde bedre eller mere af?' },
+      mangler: { type: 'tekst', tekst: 'Er der noget konkret, vi ikke tilbyder i dag, som ville gøre Plus Booket endnu mere værdifuldt for din klinik?' },
+      nps: { type: 11, tekst: 'Hvor sandsynligt er det, at du vil anbefale Plus Booket til andre klinikker?', ender: ['Slet ikke sandsynligt', 'Yderst sandsynligt'] }
     };
     var sp = o.sp.filter(function (id) { return Q[id]; });
-    var ans = o.ans || 'vi';
-    function skala(id) {
-      var q = Q[id], fra = q.type === 11 ? 0 : 1, n = q.type === 11 ? 10 : 5, h = '';
+    var antal = ['Ét', 'To', 'Tre', 'Fire', 'Fem', 'Seks'][sp.length - 1] || String(sp.length);
+    function felt(id) {
+      var q = Q[id];
+      if (q.type === 'tekst') return '<div class="fb-q"><label class="fb-lbl" for="fb-' + id + '">' + esc(q.tekst) + '</label>' +
+        '<textarea id="fb-' + id + '" name="' + id + '" rows="2" maxlength="1000"></textarea></div>';
+      var fra = q.type === 11 ? 0 : 1, n = q.type === 11 ? 10 : 5, h = '';
       for (var i = fra; i <= n; i++) h += '<label class="fb-opt"><input type="radio" name="' + id + '" value="' + i + '"><span>' + i + '</span></label>';
       return '<fieldset class="fb-q"><legend>' + esc(q.tekst) + '</legend><div class="fb-skala fb-skala-' + q.type + '">' + h + '</div>' +
         '<div class="fb-ender" aria-hidden="true"><span>' + esc(q.ender[0]) + '</span><span>' + esc(q.ender[1]) + '</span></div></fieldset>';
     }
     function formular(forud) {
       el.innerHTML = '<form class="fb" novalidate><h2 class="fb-h">Hvordan oplever du samarbejdet?</h2>' +
-        '<p class="fb-sub">' + (sp.length + 2 === 6 ? 'Seks' : 'Fem') + ' korte spørgsmål. ' + esc(o.ans ? o.ans + ' læser' : 'Vi læser') + ' alle svar.</p>' + skala(sp[0]) +
-        '<div class="fb-mere">' + sp.slice(1).map(skala).join('') +
-        '<div class="fb-q"><label class="fb-lbl" for="fb-tekst">Er der én ting, vi skal gøre bedre i ' + esc(o.naeste) + '? <span class="fb-valgfri">Valgfrit</span></label>' +
-        '<textarea id="fb-tekst" name="bedre" rows="2" maxlength="1000" placeholder="Skriv frit, også hvis det er småt"></textarea></div>' +
+        '<p class="fb-sub">' + antal + ' korte spørgsmål.</p>' + sp.map(felt).join('') +
         (o.ans ? '<label class="fb-ring"><input type="checkbox" name="ring" id="fb-ring"><span class="fb-boks" aria-hidden="true"></span><span>Jeg vil gerne have, at ' + esc(o.ans) + ' ringer mig op</span></label>' : '') +
-        '<div class="fb-q"><label class="fb-lbl" for="fb-andet">Er der andet, du vil fortælle os? <span class="fb-valgfri">Valgfrit</span></label>' +
-        '<textarea id="fb-andet" name="andet" rows="2" maxlength="1000"></textarea></div>' +
-        '<div class="fb-send"><button type="submit" class="knap" id="fb-knap">Send til ' + esc(o.ans || 'os') + '</button><span class="fb-fejl" role="alert" hidden>Svaret kom ikke igennem. Tjek forbindelsen, og prøv igen.</span></div>' +
-        '<p class="fb-note">Svarene går kun til Plus Booket. Du kan åbne linket igen og ændre dem.</p></div></form>';
-      var f = el.querySelector('form'), mere = f.querySelector('.fb-mere'), knap = f.querySelector('#fb-knap'), fejl = f.querySelector('.fb-fejl');
+        '<div class="fb-hilsen"><p>Tusind tak, fordi du tager dig tid til at give din feedback. ' + (o.ans ? 'Jeg' : 'Vi') + ' læser selv besvarelserne og tager dem med i vores videre udvikling af Plus Booket.</p>' +
+        (o.ans ? '<p>Bedste hilsner<br>' + esc(o.ans) + '</p>' : '') + '</div>' +
+        '<div class="fb-send"><button type="submit" class="knap" id="fb-knap">Send til ' + esc(o.ans || 'os') + '</button><span class="fb-hint">Svar på alle ' + antal.toLowerCase() + ' spørgsmål for at sende.</span><span class="fb-fejl" role="alert" hidden>Svaret kom ikke igennem. Tjek forbindelsen, og prøv igen.</span></div>' +
+        '<p class="fb-note">Svarene går kun til Plus Booket. Du kan åbne linket igen og ændre dem.</p></form>';
+      var f = el.querySelector('form'), knap = f.querySelector('#fb-knap'), hint = f.querySelector('.fb-hint'), fejl = f.querySelector('.fb-fejl');
       if (forud) {
-        sp.forEach(function (id) { var i = f.querySelector('input[name="' + id + '"][value="' + forud[id] + '"]'); if (i) i.checked = true; });
-        f.bedre.value = forud.bedre || '';
-        f.andet.value = forud.andet || '';
+        sp.forEach(function (id) {
+          if (forud[id] == null) return;
+          if (Q[id].type === 'tekst') f.elements[id].value = forud[id];
+          else { var i = f.querySelector('input[name="' + id + '"][value="' + forud[id] + '"]'); if (i) i.checked = true; }
+        });
         if (f.ring) f.ring.checked = !!forud.ring;
       }
-      function tjek() { knap.disabled = sp.some(function (id) { return !f.querySelector('input[name="' + id + '"]:checked'); }); }
-      f.addEventListener('change', function (e) { if (e.target.name === sp[0] && mere.hidden) mere.hidden = false; tjek(); });
+      function tjek() { knap.disabled = sp.some(function (id) { return !String(f.elements[id].value).trim(); }); hint.hidden = !knap.disabled; }
+      f.addEventListener('change', tjek);
+      f.addEventListener('input', tjek);
       tjek();
       f.addEventListener('submit', function (e) {
         e.preventDefault(); if (knap.disabled) return;
-        var svar = { bedre: f.bedre.value.trim(), andet: f.andet.value.trim(), ring: !!(f.ring && f.ring.checked) };
-        sp.forEach(function (id) { svar[id] = +f.querySelector('input[name="' + id + '"]:checked').value; });
+        var svar = { ring: !!(f.ring && f.ring.checked) };
+        sp.forEach(function (id) { var v = f.elements[id].value; svar[id] = Q[id].type === 'tekst' ? v.trim() : +v; });
         if (o.vis) { o.svar = svar; tak(svar, true); return; }
         knap.disabled = true; knap.textContent = 'Sender…'; fejl.hidden = true;
         post({ action: 'feedback', r: RID, k: K, svar: svar }).then(function (j) {
